@@ -1,4 +1,5 @@
 import { useLayoutStore, panelLeafId, type LayoutNode, type PanelLeaf } from '../../../store/layoutStore';
+import { useTimeSeriesPanelStore } from '../../../store/panelUiStores';
 import { addFieldToPlot, type FieldDropPayload } from '../../../utils/fieldDrop';
 
 /**
@@ -19,7 +20,12 @@ export function PlotTargetPicker({
   const openNew = () => {
     const { openPanel } = useLayoutStore.getState();
     openPanel({ kind: 'plot', topicName: payload.topic, type: '', bagId: payload.bagId });
-    addFieldToPlot(panelLeafId('plot', payload.topic, payload.bagId), payload, field);
+    const plotId = panelLeafId('plot', payload.topic, payload.bagId);
+    // Start the new plot showing only what the user adds, not every field of the
+    // anchor topic. `onlyFields: []` hides all primary fields; extras added next
+    // are keyed by alias and stay visible.
+    useTimeSeriesPanelStore.getState().update(plotId, { onlyFields: [] });
+    addFieldToPlot(plotId, payload, field);
     onClose();
   };
 

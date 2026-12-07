@@ -39,6 +39,28 @@ async function twoRateBag(): Promise<Buffer> {
   );
 }
 
+const zeros = (n: number) => new Array(n).fill(0);
+
+/** A 10-sample IMU: enough numeric fields to prove a new plot hides them all. */
+async function imuBag(): Promise<Buffer> {
+  const messages = Array.from({ length: 10 }, (_, i) => {
+    const yaw = (i / 9) * (Math.PI / 2);
+    return {
+      logTime: 1_000_000_000n + BigInt(i) * 100_000_000n,
+      value: {
+        header: { stamp: { sec: 1, nanosec: i * 100_000_000 }, frame_id: 'imu' },
+        orientation: { x: 0, y: 0, z: Math.sin(yaw / 2), w: Math.cos(yaw / 2) },
+        orientation_covariance: zeros(9),
+        angular_velocity: { x: 0, y: 0, z: 0 },
+        angular_velocity_covariance: zeros(9),
+        linear_acceleration: { x: 0, y: 0, z: 9.81 },
+        linear_acceleration_covariance: zeros(9),
+      },
+    };
+  });
+  return Buffer.from(await writeSyntheticMcap([{ topic: '/imu', type: 'sensor_msgs/msg/Imu', messages }]));
+}
+
 test('add a series from another topic, use it in an expression, then remove it', async ({ page }) => {
   const problems = watchForErrors(page);
   await page.goto('/');
@@ -133,6 +155,36 @@ test('sidebar field rows: expand, drag a field onto the plot, and use the + pick
   await slowField.getByRole('button', { name: '把 data 添加到曲线' }).click();
   await page.getByRole('menuitem', { name: '/fast' }).click();
   await expect(page.getByRole('button', { name: 'slow_data_2', exact: true })).toBeVisible({ timeout: 15_000 });
+
+  expect(problems).toEqual([]);
+});
+
+test('new plot from + picker starts blank: only the added field is visible', async ({ page }) => {
+  const problems = watchForErrors(page);
+  await page.goto('/');
+  await page
+    .locator('[data-testid="file-input"]')
+    .setInputFiles({ name: 'imu.mcap', mimeType: 'application/octet-stream', buffer: await imuBag() });
+
+  const row = page.locator('.topic-row', { hasText: '/imu' }).first();
+  await expect(row).toBeVisible({ timeout: 60_000 });
+  await row.hover();
+  await row.getByRole('button', { name: '展开 /imu 字段' }).click();
+  const field = page.locator('#topic-list [aria-label="字段 linear_acceleration.z"]');
+  await expect(field).toBeVisible({ timeout: 15_000 });
+  await field.hover();
+  await field.getByRole('button', { name: '把 linear_acceleration.z 添加到曲线' }).click();
+
+  // Create a fresh plot and add this one field. The anchor topic's other fields
+  // must stay hidden, otherwise the new plot is a wall of curves to untick.
+  await page.getByRole('menuitem', { name: '+ 新建曲线面板' }).click();
+  // The chip row always renders a toggle for every field; what must differ is
+  // the chart. The sr-only summary table lists only the *visible* series, so it
+  // proves the new plot starts with the one added field and no others.
+  const newPanel = page.locator('[data-testid="plot-drop-target"]').last();
+  await expect(newPanel.locator('table.sr-only tr', { hasText: 'imu_z' })).toBeVisible({ timeout: 15_000 });
+  // The primary topic has ~37 numeric fields; none of them may be plotted here.
+  await expect(newPanel.locator('table.sr-only tr')).toHaveCount(2); // header + imu_z
 
   expect(problems).toEqual([]);
 });
