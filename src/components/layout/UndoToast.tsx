@@ -64,7 +64,7 @@ export function UndoToast() {
       <button
         type="button"
         onClick={() => clearLastClosed()}
-        aria-label="Dismiss undo"
+        aria-label="撤销提示关闭"
         className="text-text-tertiary hover:text-text-primary transition-colors"
       >
         <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">

@@ -153,21 +153,21 @@ export function TopicRow({ topic, index, bagId }: TopicRowProps) {
           {hasOpenPanel && (
             <span
               className="w-1.5 h-1.5 rounded-full bg-accent-blue flex-shrink-0"
-              title="Panel open for this topic"
+              title="针对该主题开放的面板"
             />
           )}
           {isPinned && (
             <PinIcon
               className="w-3 h-3 text-accent-amber flex-shrink-0"
-              title="Pinned to the timeline lanes drawer"
+              title="固定到时间线通道抽屉"
             />
           )}
           {schemaMissing && (
             <span
               className="badge badge-amber flex-shrink-0 cursor-pointer"
-              title="No .msg definition for this type. Click to paste one."
+              title="此类型缺少 .msg 定义，点击粘贴。"
             >
-              schema missing
+              缺少消息定义
             </span>
           )}
         </div>
@@ -186,7 +186,7 @@ export function TopicRow({ topic, index, bagId }: TopicRowProps) {
           <span className="text-text-primary text-sm font-medium mono">
             {topic.messageCount.toLocaleString()}
           </span>
-          <span className="text-text-muted text-xs ml-1">msgs</span>
+          <span className="text-text-muted text-xs ml-1">消息</span>
         </div>
 
         <div
@@ -233,7 +233,7 @@ export function TopicRow({ topic, index, bagId }: TopicRowProps) {
         {schemaMissing ? (
           <PanelButton
             label="Add schema"
-            title="Paste the .msg definition for this type"
+            title="粘贴该类型的 .msg 定义"
             onClick={() =>
               openSchemaPaste({
                 typeName: topic.type,

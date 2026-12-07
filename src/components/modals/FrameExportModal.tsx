@@ -44,8 +44,8 @@ export function FrameExportModal() {
 
   if (!entry || !entry.source || entry.kind === 'live') {
     return (
-      <ModalShell title="Export frames" onClose={close} width="md">
-        <p className="p-6 text-sm text-text-secondary">Frame export needs a recorded bag. A live connection has no fixed range to export.</p>
+      <ModalShell title="导出帧" onClose={close} width="md">
+        <p className="p-6 text-sm text-text-secondary">帧导出需要录制包。实时连接没有固定的导出范围。</p>
       </ModalShell>
     );
   }
@@ -101,7 +101,7 @@ export function FrameExportModal() {
 
   const running = phase.kind === 'running';
   return (
-    <ModalShell title="Export frames" subtitle="Images over a range, as files with a CSV of their times" onClose={close} width="lg">
+    <ModalShell title="导出帧" subtitle="Images over a range, as files with a CSV of their times" onClose={close} width="lg">
       <div className="p-5 flex flex-col gap-4 text-sm">
         {imageTopics.length === 0 ? (
           <p className="text-text-secondary">This bag has no image topics that can be exported as files (raw or compressed images; video streams are not included).</p>
@@ -109,7 +109,7 @@ export function FrameExportModal() {
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label className="flex flex-col gap-1 text-xs text-text-tertiary">
-                Image topic
+                图片主题
                 <select value={imageTopic} onChange={(e) => setImageTopic(e.target.value)} disabled={running} className="bg-bg-primary border border-border rounded-md px-2 py-1.5 text-sm text-text-primary">
                   {imageTopics.map((t) => (
                     <option key={t.name} value={t.name}>{t.name}</option>
@@ -126,15 +126,15 @@ export function FrameExportModal() {
                 </select>
               </label>
               <label className="flex flex-col gap-1 text-xs text-text-tertiary">
-                Every Nth frame
+                每隔 N 帧
                 <input type="number" min={1} value={stride} onChange={(e) => setStride(Number(e.target.value))} disabled={running} className="bg-bg-primary border border-border rounded-md px-2 py-1.5 text-sm text-text-primary" />
               </label>
               <label className="flex flex-col gap-1 text-xs text-text-tertiary">
-                At most (frames)
+                最多（帧）
                 <input type="number" min={1} value={maxFrames} onChange={(e) => setMaxFrames(Number(e.target.value))} disabled={running} className="bg-bg-primary border border-border rounded-md px-2 py-1.5 text-sm text-text-primary" />
               </label>
               <label className="flex flex-col gap-1 text-xs text-text-tertiary">
-                Also the nearest point cloud (PCD)
+                也是最近的点云（PCD）
                 <select value={cloudTopic} onChange={(e) => setCloudTopic(e.target.value)} disabled={running || cloudTopics.length === 0} className="bg-bg-primary border border-border rounded-md px-2 py-1.5 text-sm text-text-primary">
                   <option value="">{cloudTopics.length === 0 ? 'No point cloud topics' : 'No'}</option>
                   {cloudTopics.map((t) => (
@@ -144,7 +144,7 @@ export function FrameExportModal() {
               </label>
               {cloudTopic && (
                 <label className="flex flex-col gap-1 text-xs text-text-tertiary">
-                  Pair only within (ms)
+                  仅在（毫秒）内配对
                   <input type="number" min={0} value={gapMs} onChange={(e) => setGapMs(Number(e.target.value))} disabled={running} className="bg-bg-primary border border-border rounded-md px-2 py-1.5 text-sm text-text-primary" />
                 </label>
               )}
@@ -156,7 +156,7 @@ export function FrameExportModal() {
 
             {phase.kind === 'running' && (
               <p role="status" className="text-xs text-accent-blue" data-testid="frame-progress">
-                Exporting... {phase.progress.frames.toLocaleString()} frames{phase.progress.clouds > 0 ? `, ${phase.progress.clouds.toLocaleString()} clouds` : ''} ({mb(phase.progress.bytes)})
+                正在导出… {phase.progress.frames.toLocaleString()} frames{phase.progress.clouds > 0 ? `, ${phase.progress.clouds.toLocaleString()} clouds` : ''} ({mb(phase.progress.bytes)})
               </p>
             )}
             {phase.kind === 'error' && <p role="alert" className="text-xs text-accent-rose">{phase.message}</p>}
@@ -168,19 +168,19 @@ export function FrameExportModal() {
                     : 'Nothing was exported.'}
                 </p>
                 {phase.result.truncated === 'frames' && <p>Stopped at the frame limit; the range has more. Raise "At most" or use a larger stride to cover it all.</p>}
-                {phase.result.truncated === 'size' && <p>Stopped at about 2 GB, the most a browser can hold. Use a larger stride or a shorter range.</p>}
+                {phase.result.truncated === 'size' && <p>停在大约 2 GB 左右，这是浏览器可以容纳的最大容量。使用较大的步幅或较小的范围。</p>}
                 {phase.result.skipped.map((s) => (
-                  <p key={s.reason}>Left out {s.count.toLocaleString()}: {s.reason}.</p>
+                  <p key={s.reason}>被排除在外 {s.count.toLocaleString()}: {s.reason}.</p>
                 ))}
               </div>
             )}
 
             <div className="flex justify-end gap-2">
               {running ? (
-                <button type="button" onClick={() => abortRef.current?.abort()} className="px-3 py-1.5 rounded-md text-xs border border-border text-text-secondary hover:border-accent-rose/40">Cancel</button>
+                <button type="button" onClick={() => abortRef.current?.abort()} className="px-3 py-1.5 rounded-md text-xs border border-border text-text-secondary hover:border-accent-rose/40">取消</button>
               ) : (
                 <button type="button" onClick={() => void start()} disabled={!imageTopic} className="px-3 py-1.5 rounded-md text-xs bg-accent-blue/20 border border-accent-blue/40 text-text-primary hover:bg-accent-blue/30 disabled:opacity-50">
-                  Export zip
+                  导出邮编
                 </button>
               )}
             </div>

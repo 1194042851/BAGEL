@@ -38,19 +38,19 @@ import { isAudioType } from './messages';
  * `components/panels/registry.ts`, instead of at four scattered records.
  */
 export const PANEL_META: Record<PanelKind, { label: string; paletteLabel: string; title: string }> = {
-  plot: { label: 'Plot', paletteLabel: 'Plot', title: 'Open time-series plot' },
-  image: { label: 'Image', paletteLabel: 'Image viewer', title: 'Open image viewer' },
-  raw: { label: 'Raw', paletteLabel: 'Raw inspector', title: 'Open raw inspector' },
-  trajectory: { label: 'Path', paletteLabel: 'Trajectory', title: 'Open 2D trajectory' },
-  tf: { label: 'TF', paletteLabel: 'TF tree', title: 'Open TF tree' },
-  '3d': { label: '3D', paletteLabel: '3D scene', title: 'Open 3D scene' },
-  diagnostic: { label: 'Diag', paletteLabel: 'Diagnostics', title: 'Open diagnostic timeline' },
-  log: { label: 'Log', paletteLabel: 'Log', title: 'Open log viewer' },
-  health: { label: 'Health', paletteLabel: 'Bag health', title: 'Open bag health dashboard' },
-  splat: { label: 'Splat', paletteLabel: 'Gaussian splat', title: 'Open gaussian splat viewer' },
-  state: { label: 'State', paletteLabel: 'State timeline', title: 'Open state timeline' },
-  search: { label: 'Find', paletteLabel: 'Find in messages', title: 'Find when a field meets a condition' },
-  audio: { label: 'Audio', paletteLabel: 'Audio', title: 'Open audio waveform and playback' },
+  plot: { label: '曲线', paletteLabel: '时间序列曲线', title: '打开时间序列曲线' },
+  image: { label: '图像', paletteLabel: '图像查看器', title: '打开图像查看器' },
+  raw: { label: '原始数据', paletteLabel: '原始数据检查器', title: '打开原始数据检查器' },
+  trajectory: { label: '轨迹', paletteLabel: '轨迹图', title: '打开二维轨迹' },
+  tf: { label: 'TF', paletteLabel: 'TF 变换树', title: '打开 TF 变换树' },
+  '3d': { label: '3D', paletteLabel: '3D 场景', title: '打开 3D 场景' },
+  diagnostic: { label: '诊断', paletteLabel: '诊断', title: '打开诊断时间线' },
+  log: { label: '日志', paletteLabel: '日志', title: '打开日志查看器' },
+  health: { label: '健康', paletteLabel: '数据包健康状态', title: '打开数据包健康面板' },
+  splat: { label: '高斯泼溅', paletteLabel: '高斯泼溅查看器', title: '打开高斯泼溅查看器' },
+  state: { label: '状态', paletteLabel: '状态时间线', title: '打开状态时间线' },
+  search: { label: '查找', paletteLabel: '消息查找', title: '查找满足条件的字段' },
+  audio: { label: '音频', paletteLabel: '音频', title: '打开音频波形与播放' },
 };
 
 const mapKinds = (pick: (m: (typeof PANEL_META)[PanelKind]) => string) =>

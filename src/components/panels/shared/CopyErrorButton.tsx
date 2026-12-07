@@ -30,7 +30,7 @@ export function CopyErrorButton({ text }: { text: string }) {
     <button
       onClick={onCopy}
       className="mt-1 px-2 py-1 rounded-md text-[11px] text-text-tertiary hover:text-text-primary hover:bg-surface-hover border border-border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60"
-      aria-label="Copy error details"
+      aria-label="复制错误详情"
     >
       <span aria-live="polite">{copied ? 'Copied' : 'Copy error details'}</span>
     </button>

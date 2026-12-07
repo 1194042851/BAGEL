@@ -803,9 +803,9 @@ export function SplatViewer({ panelId, topicName, type, bagId }: SplatViewerProp
 
           {loadState.status === 'loaded' && (
             <div className="absolute top-2 left-2 text-xs mono text-text-tertiary pointer-events-none leading-relaxed">
-              <div>shift+click sets orbit centre</div>
-              <div>hover + W/S forward/back, A/D strafe, Q/E turn, R/F up/down, Z/C orbit</div>
-              <div>B/N, I/K, U/J spin the splat (Z/X/Y), V cycle orientation</div>
+              <div>Shift+单击设置轨道中心</div>
+              <div>悬停+W/S前进/后退、A/D扫射、Q/E转弯、R/F上/下、Z/C轨道</div>
+              <div>B/N、I/K、U/J 旋转板片 (Z/X/Y)、V 循环方向</div>
             </div>
           )}
 
@@ -815,17 +815,17 @@ export function SplatViewer({ panelId, topicName, type, bagId }: SplatViewerProp
                 <button
                   onClick={handleResetPivot}
                   className="px-2 py-1 rounded-md text-xs mono bg-surface/80 border border-border hover:border-accent-blue/40 hover:text-accent-blue text-text-secondary transition-colors"
-                  title="Return orbit centre to the auto-fit point"
+                  title="将轨道中心返回到自动拟合点"
                 >
-                  Reset pivot
+                  重置枢轴
                 </button>
               )}
               <button
                 onClick={handleResetCamera}
                 className="px-2 py-1 rounded-md text-xs mono bg-surface/80 border border-border hover:border-accent-blue/40 hover:text-accent-blue text-text-secondary transition-colors"
-                title="Reset camera"
+                title="重置相机"
               >
-                Fit
+                适应视图
               </button>
             </div>
             {loadState.status === 'loaded' && (
@@ -853,7 +853,7 @@ export function SplatViewer({ panelId, topicName, type, bagId }: SplatViewerProp
           {loadState.status === 'loading' && (
             <div className="absolute inset-0 flex items-center justify-center bg-bg-primary/40 pointer-events-none">
               <div className="px-3 py-1.5 rounded-md text-xs mono bg-surface/90 border border-border text-text-secondary">
-                Loading splats... {Math.round(loadState.percent)}%
+                正在加载高斯泼溅… {Math.round(loadState.percent)}%
               </div>
             </div>
           )}
@@ -869,7 +869,7 @@ export function SplatViewer({ panelId, topicName, type, bagId }: SplatViewerProp
           {loadState.status === 'idle' && (
             <div className="absolute inset-0 flex items-center justify-center bg-bg-primary/40 pointer-events-none">
               <div className="px-3 py-1.5 rounded-md text-xs mono bg-surface/90 border border-border text-text-secondary max-w-md text-center">
-                No splat file open. Load a .ply, .splat, .ksplat, or .spz file to view splats.
+                没有打开 splat 文件。加载 .ply、.splat、.ksplat 或 .spz 文件以查看 splat。
               </div>
             </div>
           )}

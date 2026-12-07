@@ -121,7 +121,7 @@ export function ControlCard() {
 
   return (
     <section
-      aria-label="Robot control"
+      aria-label="机器人控制"
       data-testid="control-card"
       tabIndex={-1}
       onKeyDown={onKeyDown}
@@ -134,22 +134,22 @@ export function ControlCard() {
       }`}
     >
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-text-primary">Robot control</h2>
-        <button type="button" onClick={() => setOpen(false)} aria-label="Close control" className="text-text-tertiary hover:text-text-primary text-lg leading-none px-1">
+        <h2 className="text-sm font-semibold text-text-primary">机器人控制</h2>
+        <button type="button" onClick={() => setOpen(false)} aria-label="关闭控制" className="text-text-tertiary hover:text-text-primary text-lg leading-none px-1">
           ×
         </button>
       </div>
 
       {!connected ? (
-        <p className="mt-2" role="status">Not connected. Control is off.</p>
+        <p className="mt-2" role="status">未连接。控制已关闭。</p>
       ) : !conn.canPublish ? (
         <p className="mt-2" role="status">
-          This server does not let clients publish. Start the bridge with the <code className="mono">clientPublish</code> capability to drive from here.
+          该服务器不允许客户端发布。请用 <code className="mono">clientPublish</code> 启动桥接，才能从这里控制机器人。
         </p>
       ) : !view.enabled ? (
         <div className="mt-2 space-y-2">
           <label className="flex flex-col gap-1">
-            Topic
+            话题
             <input value={topic} onChange={(e) => setTopic(e.target.value)} spellCheck={false} className="bg-bg-primary border border-border rounded-md px-2 py-1 mono text-text-primary" />
           </label>
           <label className="flex flex-col gap-1">
@@ -160,33 +160,33 @@ export function ControlCard() {
             </select>
           </label>
           <label className="flex items-center justify-between gap-2">
-            Top speed
-            <input type="range" min={0.05} max={1} step={0.05} value={maxLinear} onChange={(e) => setMaxLinear(Number(e.target.value))} className="flex-1" aria-label="Top speed" />
+            最高速度
+            <input type="range" min={0.05} max={1} step={0.05} value={maxLinear} onChange={(e) => setMaxLinear(Number(e.target.value))} className="flex-1" aria-label="最高速度" />
             <span className="mono w-14 text-right">{maxLinear.toFixed(2)} m/s</span>
           </label>
           <label className="flex items-center justify-between gap-2">
-            Top turn
-            <input type="range" min={0.1} max={2} step={0.1} value={maxAngular} onChange={(e) => setMaxAngular(Number(e.target.value))} className="flex-1" aria-label="Top turn rate" />
+            上转
+            <input type="range" min={0.1} max={2} step={0.1} value={maxAngular} onChange={(e) => setMaxAngular(Number(e.target.value))} className="flex-1" aria-label="最大角速度" />
             <span className="mono w-14 text-right">{maxAngular.toFixed(1)} r/s</span>
           </label>
           {error && <p role="alert" className="text-accent-rose">{error}</p>}
           <button type="button" onClick={arm} className="w-full px-3 py-1.5 rounded-md border border-accent-rose/50 text-text-primary hover:bg-accent-rose/10">
-            Enable control
+            启用控制
           </button>
           <p className="text-[10px] text-text-tertiary">
-            BAGEL adds no login and no safety limits beyond the speeds above. Keep the robot where you can reach its stop.
+            BAGEL 不添加任何登录，也没有超出上述速度的安全限制。将机器人保持在可以到达其停靠点的位置。
           </p>
         </div>
       ) : (
         <div className="mt-2 space-y-2">
           <div role="alert" className="rounded-md bg-accent-rose/20 border border-accent-rose px-2 py-1 text-center font-semibold text-text-primary" data-testid="control-armed">
-            CONTROL ON: sending to {topic}
+            控制打开：发送至 {topic}
           </div>
           <div
             ref={padRef}
             data-testid="control-pad"
             role="application"
-            aria-label="Drive pad. Drag to drive, release to stop. W A S D or arrow keys also drive."
+            aria-label="驱动垫。拖动即可行驶，松开即可停止。 W A S D 或箭头键也可驱动。"
             tabIndex={0}
             style={{ width: PAD, height: PAD, touchAction: 'none' }}
             className="mx-auto relative rounded-full border border-border bg-bg-primary select-none cursor-grab focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-rose/60"
@@ -209,9 +209,9 @@ export function ControlCard() {
               style={{ left: PAD / 2 + (stick?.x ?? 0) * (PAD / 2 - 16) - 16, top: PAD / 2 + (stick?.y ?? 0) * (PAD / 2 - 16) - 16 }}
             />
           </div>
-          <p className="text-center text-[10px] text-text-tertiary">Drag, or focus the pad and use W A S D / arrows. Space stops. Esc turns control off.</p>
+          <p className="text-center text-[10px] text-text-tertiary">拖动或聚焦控制板并使用 W A S D / 箭头。空间静止。 Esc 关闭控制。</p>
           {view.sendFailed && (
-            <p role="alert" className="text-accent-amber">A command could not be sent. The robot may not have received a stop.</p>
+            <p role="alert" className="text-accent-amber">无法发送命令。机器人可能没有停止。</p>
           )}
           <div className="flex gap-2">
             <button type="button" onClick={stop} className="flex-1 px-3 py-1.5 rounded-md bg-accent-rose/30 border border-accent-rose text-text-primary font-semibold">

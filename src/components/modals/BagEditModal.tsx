@@ -39,9 +39,9 @@ export function BagEditModal() {
     // No bag focused (edge case: the toolbar button is hidden in that case
     // but routing the modal through a global slot means we still defend).
     return (
-      <ModalShell title="Edit bag" onClose={close} width="md">
+      <ModalShell title="编辑数据包" onClose={close} width="md">
         <div className="px-6 py-6 text-sm text-text-secondary">
-          Load a bag first, then re-open this dialog.
+          首先加载一个包，然后重新打开此对话框。
         </div>
       </ModalShell>
     );
@@ -49,7 +49,7 @@ export function BagEditModal() {
 
   if (entry.kind === 'live') {
     return (
-      <ModalShell title="Edit bag" onClose={close} width="md">
+      <ModalShell title="编辑数据包" onClose={close} width="md">
         <div className="px-6 py-6 text-sm text-text-secondary">
           Bag editing is not available for live connections. Record to an
           MCAP first, then edit the saved file.
@@ -305,7 +305,7 @@ function BagEditForm({ entry, onClose }: FormProps) {
 
   return (
     <ModalShell
-      title="Edit bag"
+      title="编辑数据包"
       subtitle={`${summary.fileName} (${formatFileSize(summary.fileSize)})`}
       onClose={onClose}
       width="lg"
@@ -320,17 +320,17 @@ function BagEditForm({ entry, onClose }: FormProps) {
         </p>
         {summary.format === 'bag' && (
           <p className="text-xs text-text-tertiary leading-relaxed">
-            Reading a ROS1{' '}
+            读取 ROS1{' '}
             <code className="mono text-text-secondary">.bag</code>: schemas
             from the bag's connection records flow through as{' '}
             <code className="mono text-text-secondary">ros1msg</code> in the
             output, and message bytes copy through with{' '}
-            <code className="mono text-text-secondary">messageEncoding: ros1</code>.
+            <code className="mono text-text-secondary">消息编码：ros1</code>.
           </p>
         )}
         {summary.format === 'db3' && (
           <p className="text-xs text-text-tertiary leading-relaxed">
-            Reading a ROS2{' '}
+            读取ROS2{' '}
             <code className="mono text-text-secondary">.db3</code>: schemas
             come from BAGEL's bundled type registry (plus any custom schemas
             you've pasted). Topics whose type isn't in the registry are
@@ -341,7 +341,7 @@ function BagEditForm({ entry, onClose }: FormProps) {
 
         <section>
           <SectionHeader
-            title="Trim window"
+            title="修剪窗户"
             hint={`Full bag: 0.00s – ${bagDurationSec.toFixed(2)}s`}
           />
           <div className="grid grid-cols-2 gap-3 mt-2">
@@ -377,7 +377,7 @@ function BagEditForm({ entry, onClose }: FormProps) {
           />
           {trimInvalid && (
             <p className="text-xs text-accent-rose mt-1">
-              End must be after start.
+              结束时间必须晚于开始时间。
             </p>
           )}
         </section>
@@ -391,7 +391,7 @@ function BagEditForm({ entry, onClose }: FormProps) {
             <input
               value={topicFilterQ}
               onChange={(e) => setTopicFilterQ(e.target.value)}
-              placeholder="Filter…"
+              placeholder="筛选…"
               className="flex-1 px-2 py-1 rounded-md bg-bg-primary border border-border focus:border-accent-blue/60 focus:ring-1 focus:ring-accent-blue/30 focus:outline-none text-xs mono text-text-primary placeholder:text-text-muted"
             />
             <button
@@ -413,7 +413,7 @@ function BagEditForm({ entry, onClose }: FormProps) {
                 type="button"
                 onClick={onSelectVisible}
                 className="px-2 py-1 rounded text-xs text-text-secondary hover:text-text-primary hover:bg-surface-hover border border-border"
-                title="Add every topic matching the current filter"
+                title="添加当前筛选匹配的所有话题"
               >
                 + Visible
               </button>
@@ -421,7 +421,7 @@ function BagEditForm({ entry, onClose }: FormProps) {
           </div>
           {summary.format === 'db3' && resolutionLoading && (
             <p className="text-[10px] text-text-muted mt-1 mono">
-              Checking topic schemas against the registry...
+              正在检查话题消息定义…
             </p>
           )}
           <ul className="mt-2 max-h-56 overflow-y-auto rounded-md border border-border bg-bg-primary/40 divide-y divide-border/60">
@@ -442,13 +442,13 @@ function BagEditForm({ entry, onClose }: FormProps) {
           </ul>
           {noTopics && (
             <p className="text-xs text-accent-rose mt-1">
-              Pick at least one topic to keep.
+              至少选择一个要保留的主题。
             </p>
           )}
         </section>
 
         <section>
-          <SectionHeader title="Output filename" />
+          <SectionHeader title="输出文件名" />
           <div className="mt-2 flex items-center gap-2">
             <input
               value={filename}
@@ -471,7 +471,7 @@ function BagEditForm({ entry, onClose }: FormProps) {
             </span>
             <span className="text-text-muted">
               window {(endSec - startSec).toFixed(2)}s · {selected.size} of{' '}
-              {summary.topics.length} topics
+              {summary.topics.length} 话题
             </span>
           </div>
         </section>
@@ -500,7 +500,7 @@ function BagEditForm({ entry, onClose }: FormProps) {
 
         {done && !writing && (
           <div className="rounded-md border border-accent-emerald/30 bg-accent-emerald/5 px-3 py-2 text-xs text-accent-emerald">
-            Wrote {done.messages.toLocaleString()} messages across{' '}
+            Wrote {done.messages.toLocaleString()} 消息跨越{' '}
             {done.durationSec.toFixed(2)}s ({formatFileSize(done.bytes)}). The
             download should be in your browser's Downloads folder.
           </div>
@@ -652,14 +652,14 @@ function RangeBar({ full, start, end, onChange }: RangeBarProps) {
       />
       <button
         type="button"
-        aria-label="Trim start"
+        aria-label="开始裁剪"
         onPointerDown={onPointerDownStart}
         className="absolute top-1/2 -translate-y-1/2 w-4 h-4 -ml-2 rounded-full bg-bg-primary border-2 border-accent-blue shadow-glow-blue hover:scale-110 transition-transform"
         style={{ left: `${startPct}%` }}
       />
       <button
         type="button"
-        aria-label="Trim end"
+        aria-label="结束裁剪"
         onPointerDown={onPointerDownEnd}
         className="absolute top-1/2 -translate-y-1/2 w-4 h-4 -ml-2 rounded-full bg-bg-primary border-2 border-accent-blue shadow-glow-blue hover:scale-110 transition-transform"
         style={{ left: `${endPct}%` }}
@@ -694,9 +694,9 @@ function TopicRow({
         {schemaMissing && (
           <span
             className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded border border-accent-amber/40 bg-accent-amber/10 text-accent-amber shrink-0"
-            title="This topic's type isn't in BAGEL's bundled registry. Checking includes the bytes anyway with a schema-less channel."
+            title="该话题类型不在 BAGEL 内置定义库中。勾选后仍会包含原始字节，但通道不含消息定义。"
           >
-            schema missing
+            缺少消息定义
           </span>
         )}
         <span className="text-[10px] text-text-tertiary mono shrink-0">

@@ -205,7 +205,7 @@ export function BagHealth({ panelId, topicName, type, bagId }: Props) {
 
         {nonLiveBags.length > 1 && entry && (
           <div className="flex items-center gap-2 px-3 py-1.5 border-b border-border flex-shrink-0 text-xs">
-            <div role="group" aria-label="Health view" className="inline-flex rounded-md border border-border overflow-hidden">
+            <div role="group" aria-label="健康视图" className="inline-flex rounded-md border border-border overflow-hidden">
               {(['health', 'diff'] as const).map((v) => (
                 <button
                   key={v}
@@ -247,7 +247,7 @@ export function BagHealth({ panelId, topicName, type, bagId }: Props) {
         {!entry && <PanelEmptyState message="No bag loaded." />}
         {!diffActive && entry && entry.kind === 'live' && (
           <div className="flex-1 flex items-center justify-center text-text-muted text-sm">
-            Health stats are not available for live connections.
+            健康统计数据不适用于实时连接。
           </div>
         )}
         {!diffActive && entry && loading && (
@@ -255,7 +255,7 @@ export function BagHealth({ panelId, topicName, type, bagId }: Props) {
         )}
         {!diffActive && entry && error && (
           <PanelErrorState
-            title="Failed to scan message timestamps"
+            title="无法扫描消息时间戳"
             message={error}
           />
         )}
@@ -283,16 +283,16 @@ export function BagHealth({ panelId, topicName, type, bagId }: Props) {
                     onClick={() => clearAutoMarks(effectiveBagId)}
                     className="px-2 py-0.5 rounded border border-border text-text-secondary hover:text-text-primary hover:border-border-hover transition-colors"
                   >
-                    Clear timeline marks ({marksOnTimeline.length})
+                    清除时间轴标记 ({marksOnTimeline.length})
                   </button>
                 ) : (
                   <button
                     type="button"
                     onClick={markOnTimeline}
                     className="px-2 py-0.5 rounded border border-accent-rose/50 text-accent-rose hover:bg-accent-rose/10 transition-colors"
-                    title="Add a tick for each gap and out-of-order stamp to the timeline. Marks are not saved or shared; pin one to keep it."
+                    title="在时间轴上为每个间隙和无序标记添加一个勾号。标记不会保存或共享；固定一个以保留它。"
                   >
-                    Mark on timeline
+                    在时间轴上标记
                   </button>
                 )}
               </div>
@@ -307,7 +307,7 @@ export function BagHealth({ panelId, topicName, type, bagId }: Props) {
                     <Th label="Jitter" sortKey="jitterMs" current={sortKey} dir={sortDir} onSort={onSort} />
                     <Th label="Gaps" sortKey="gaps" current={sortKey} dir={sortDir} onSort={onSort} />
                     <Th label="BW" sortKey="bwKBs" current={sortKey} dir={sortDir} onSort={onSort} />
-                    <th className="py-2 px-3 text-text-muted font-medium text-right" title="Log time minus header.stamp, from a sample of up to 500 messages">Delay</th>
+                    <th className="py-2 px-3 text-text-muted font-medium text-right" title="记录时间减去 header.stamp，来自最多 500 条消息的样本">Delay</th>
                     <th className="py-2 px-3 text-text-muted font-medium text-right">Rate</th>
                   </tr>
                 </thead>
@@ -319,12 +319,12 @@ export function BagHealth({ panelId, topicName, type, bagId }: Props) {
               </table>
               {sorted.length === 0 && (
                 <div className="flex items-center justify-center p-8 text-text-muted text-xs">
-                  No topics found.
+                  未找到话题。
                 </div>
               )}
             </div>
             <div className="px-3 py-1.5 border-t border-border text-xs text-text-muted flex-shrink-0">
-              {healths.length} topics
+              {healths.length} 话题
             </div>
           </div>
         )}
@@ -384,7 +384,7 @@ function DelayCell({ delay, onMeasure, topic }: { delay: DelayState | undefined;
     );
   }
   if (delay === 'loading') return <span className="text-text-muted">...</span>;
-  if (delay === 'none') return <span className="text-text-muted" title="No sampled message had a header.stamp">no stamp</span>;
+  if (delay === 'none') return <span className="text-text-muted" title="采样消息中没有 header.stamp">无时间戳</span>;
   if ('error' in delay) return <span className="text-accent-rose" title={delay.error}>error</span>;
   const top = Math.max(...delay.bins, 1);
   const title =

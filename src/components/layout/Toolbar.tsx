@@ -100,7 +100,7 @@ export function Toolbar() {
           onClick={() => setModal('about')}
           className="flex items-center gap-2 rounded-md px-1 -mx-1 hover:bg-surface-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 flex-shrink-0"
           title={`BAGEL v${APP_VERSION} - About`}
-          aria-label="About BAGEL"
+          aria-label="关于百吉饼"
         >
           <BagelIconSmall />
           <span className="text-lg font-bold text-gradient">BAGEL</span>
@@ -139,13 +139,13 @@ export function Toolbar() {
           <button
             onClick={onAddClick}
             className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-text-tertiary hover:text-text-primary hover:bg-surface-hover border border-dashed border-border hover:border-accent-blue/40 transition-colors text-xs flex-shrink-0"
-            title="Add another bag for overlay comparison"
-            aria-label="Add another bag"
+            title="添加另一个包进行叠加比较"
+            aria-label="添加另一个数据包"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
             </svg>
-            <span className="hidden 2xl:inline">Add bag</span>
+            <span className="hidden 2xl:inline">添加数据包</span>
           </button>
           <input
             ref={addInputRef}
@@ -176,9 +176,9 @@ export function Toolbar() {
       <div className="hidden md:flex lg:hidden items-center gap-3 text-xs text-text-tertiary mono flex-shrink-0">
         <span>{formatDuration(bag.duration)}</span>
         <span className="text-text-muted">·</span>
-        <span>{formatNumber(bag.totalMessageCount)} msgs</span>
+        <span>{formatNumber(bag.totalMessageCount)} 消息</span>
         <span className="text-text-muted">·</span>
-        <span>{bag.topics.length} topics</span>
+        <span>{bag.topics.length} 话题</span>
       </div>
 
       {/* Right: alignment selector + anchor button (multi-bag anchor mode) +
@@ -204,21 +204,21 @@ export function Toolbar() {
             })
           }
           className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs text-text-secondary hover:text-text-primary hover:bg-surface-hover border border-border hover:border-accent-blue/40 transition-colors"
-          title="Open Bag Health dashboard - per-topic Hz, jitter, gaps, bandwidth"
-          aria-label="Open bag health dashboard"
+          title="打开数据包健康面板——每个话题的频率、抖动、断流和带宽"
+          aria-label="打开袋子健康仪表板"
         >
           <HealthIcon />
-          <span className="hidden xl:inline">Health</span>
+          <span className="hidden xl:inline">健康状态</span>
         </button>
         {bag && (
           <button
             onClick={() => setModal('clip-export')}
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs text-text-secondary hover:text-text-primary hover:bg-surface-hover border border-border hover:border-accent-blue/40 transition-colors"
-            title="Export a panel as animated PNG zip or WebM video"
-            aria-label="Export clip"
+            title="将面板导出为动画 PNG zip 或 WebM 视频"
+            aria-label="导出剪辑"
           >
             <ClipIcon />
-            <span className="hidden xl:inline">Export</span>
+            <span className="hidden xl:inline">导出</span>
           </button>
         )}
         <CopyLinkButton />
@@ -228,10 +228,10 @@ export function Toolbar() {
           <button
             onClick={() => useUiStore.getState().setControlOpen(!useUiStore.getState().controlOpen)}
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs text-text-secondary hover:text-text-primary hover:bg-surface-hover border border-border hover:border-accent-rose/40 transition-colors"
-            title="Drive the robot (publishes to the bridge; off until you enable it)"
-            aria-label="Robot control"
+            title="控制机器人（发布到桥接；启用后才生效）"
+            aria-label="机器人控制"
           >
-            <span className="hidden xl:inline">Control</span>
+            <span className="hidden xl:inline">控制</span>
             <span className="xl:hidden" aria-hidden>⌖</span>
           </button>
         )}
@@ -252,10 +252,10 @@ export function Toolbar() {
                 ? 'Editing is not available for split recordings yet. Open one part on its own to trim it.'
                 : 'Trim time range and drop topics, then download as a new MCAP (v1.2: works for .mcap / .bag / .db3)'
             }
-            aria-label="Edit bag - trim and re-export"
+            aria-label="编辑包 - 修剪并重新导出"
           >
             <EditIcon />
-            <span className="hidden xl:inline">Edit</span>
+            <span className="hidden xl:inline">编辑</span>
           </button>
         )}
         <button
@@ -270,17 +270,17 @@ export function Toolbar() {
               ? `Robot model loaded: ${robotModel.sourceName} (${robotModel.model.links.size} links). Click to swap.`
               : 'Load a URDF to render a robot model in every 3D panel'
           }
-          aria-label="Load robot model"
+          aria-label="加载机器人模型"
         >
           <RobotIcon />
-          <span className="hidden xl:inline">Robot</span>
+          <span className="hidden xl:inline">机器人</span>
         </button>
         {robotModel && (
           <button
             onClick={clearRobotModel}
             className="w-7 h-7 rounded-md flex items-center justify-center text-text-tertiary hover:text-accent-rose hover:bg-accent-rose/10 transition-colors"
             title={`Remove robot model "${robotModel.sourceName}"`}
-            aria-label="Remove robot model"
+            aria-label="移除机器人模型"
           >
             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -316,8 +316,8 @@ export function Toolbar() {
         <button
           onClick={() => setModal('shortcuts')}
           className="w-9 h-9 rounded-lg flex items-center justify-center text-text-tertiary hover:text-text-primary hover:bg-surface-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60"
-          title="Keyboard shortcuts (?)"
-          aria-label="Keyboard shortcuts"
+          title="键盘快捷键（？）"
+          aria-label="键盘快捷键"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.7}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.5M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
@@ -327,13 +327,13 @@ export function Toolbar() {
           onClick={clearAll}
           className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-text-tertiary hover:text-text-primary hover:bg-surface-hover transition-colors text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60"
           title={multi ? 'Close every bag' : 'Close bag file (O for open another)'}
-          aria-label="Close bag file"
+          aria-label="关闭数据包"
           id="close-bag-button"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
-          <span className="hidden lg:inline">Close</span>
+          <span className="hidden lg:inline">关闭</span>
         </button>
       </div>
     </header>
@@ -418,7 +418,7 @@ function SetAnchorButton({ entry, onSetAnchor }: SetAnchorButtonProps) {
       aria-label={`Set anchor for ${entry.summary.fileName} at current playhead`}
     >
       <AnchorIcon />
-      <span className="hidden xl:inline">Set anchor</span>
+      <span className="hidden xl:inline">设置锚点</span>
     </button>
   );
 }
@@ -450,7 +450,7 @@ function AlignmentSelector({
         value={value}
         onChange={(e) => onChange(e.target.value as TimeAlignment)}
         title={ALIGNMENT_HELP[value]}
-        aria-label="Time alignment between bags"
+        aria-label="行李之间的时间对齐"
         className="bg-surface border border-border rounded-md px-2 py-1.5 mono text-text-primary text-xs focus:outline-none focus:border-accent-blue/50"
       >
         {(Object.keys(ALIGNMENT_LABELS) as TimeAlignment[]).map((mode) => (

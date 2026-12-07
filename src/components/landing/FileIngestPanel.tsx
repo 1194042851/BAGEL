@@ -131,7 +131,7 @@ export function FileIngestPanel({ isLoading, progress, onFiles, inputRef }: File
       onKeyDown={onKeyDown}
       role="button"
       tabIndex={0}
-      aria-label="Drop a ROS bag file here or click to browse"
+      aria-label="将 ROS 数据包拖到这里，或点击选择文件"
       aria-busy={isLoading}
       data-testid="file-input-zone"
     >
@@ -153,22 +153,22 @@ export function FileIngestPanel({ isLoading, progress, onFiles, inputRef }: File
               </svg>
             </motion.div>
             <div className="ingest-panel__copy">
-              <strong>{isDragOver ? 'Release to open' : 'Drop a recording here'}</strong>
+              <strong>{isDragOver ? '松开以打开' : '将数据包拖到这里'}</strong>
               <p>
-                Split bags open as one recording when you{' '}
+                也可{' '}
                 <button
                   type="button"
                   className="ingest-panel__folder"
                   disabled={isLoading}
                   onClick={(event) => { event.stopPropagation(); folderInputRef.current?.click(); }}
                   onKeyDown={(event) => event.stopPropagation()}
-                  title="Pick a recording's folder: split bags (name_0.mcap, name_1.mcap, ...) open as one recording"
+                  title="选择数据包文件夹：分片包（name_0.mcap、name_1.mcap、…）会作为一个数据包打开"
                 >
-                  open a folder
+                  选择文件夹
                 </button>
               </p>
             </div>
-            <span className="ingest-panel__browse">Choose files</span>
+            <span className="ingest-panel__browse">选择文件</span>
             <p className="ingest-panel__formats">{ACCEPTED_EXTENSIONS.map((ext) => <span key={ext}>{ext}</span>)}</p>
           </motion.div>
         )}
@@ -180,16 +180,16 @@ export function FileIngestPanel({ isLoading, progress, onFiles, inputRef }: File
 }
 
 function LoadingSequence({ progress }: { progress: number }) {
-  const stage = progress < 25 ? 'Reading container' : progress < 70 ? 'Indexing channels' : 'Building workspace';
+  const stage = progress < 25 ? '正在读取容器' : progress < 70 ? '正在建立通道索引' : '正在构建工作区';
   return (
     <motion.div className="loading-sequence" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} role="status" aria-live="polite">
       <div className="loading-sequence__radar"><motion.span animate={{ rotate: 360 }} transition={{ duration: 1.8, repeat: Infinity, ease: 'linear' }} /><i /></div>
-      <div className="loading-sequence__copy"><div><strong>{stage}</strong><span>{Math.round(progress)}%</span></div><p>Parsing stays in this browser tab</p></div>
+      <div className="loading-sequence__copy"><div><strong>{stage}</strong><span>{Math.round(progress)}%</span></div><p>解析仅在当前浏览器标签页中进行</p></div>
       <div className="loading-sequence__track"><motion.span animate={{ width: `${Math.max(4, progress)}%` }} transition={{ duration: 0.35 }} /></div>
       <div className="loading-sequence__stages" aria-hidden="true">
-        <span className={progress >= 10 ? 'is-complete' : ''}>Header</span>
-        <span className={progress >= 30 ? 'is-complete' : ''}>Schemas</span>
-        <span className={progress >= 70 ? 'is-complete' : ''}>Index</span>
+        <span className={progress >= 10 ? 'is-complete' : ''}>文件头</span>
+        <span className={progress >= 30 ? 'is-complete' : ''}>消息定义</span>
+        <span className={progress >= 70 ? 'is-complete' : ''}>索引</span>
       </div>
     </motion.div>
   );

@@ -121,17 +121,17 @@ export function TopicInspector() {
       <div className="px-6 py-4 border-b border-border">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-3">
-            <h2 className="text-lg font-semibold text-text-primary">Topics</h2>
-            <span className="badge badge-blue">{totalActive} active</span>
+            <h2 className="text-lg font-semibold text-text-primary">话题</h2>
+            <span className="badge badge-blue">{totalActive} 活跃</span>
             {totalAll !== totalActive && (
-              <span className="text-text-muted text-xs">/ {totalAll} total</span>
+              <span className="text-text-muted text-xs">/ {totalAll} 总计</span>
             )}
           </div>
 
           {/* Sort buttons */}
           <div className="flex items-center gap-1">
-            <SortButton label="Name" active={sortBy === 'name'} onClick={() => setSortBy('name')} />
-            <SortButton label="Count" active={sortBy === 'count'} onClick={() => setSortBy('count')} />
+            <SortButton label="名称" active={sortBy === 'name'} onClick={() => setSortBy('name')} />
+            <SortButton label="数量" active={sortBy === 'count'} onClick={() => setSortBy('count')} />
             <SortButton
               label="Hz"
               active={sortBy === 'frequency'}
@@ -159,16 +159,16 @@ export function TopicInspector() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Filter topics or types… (T)"
+            placeholder="过滤主题或类型... (T)"
             className="w-full pl-10 pr-9 py-2 rounded-lg bg-surface border border-border text-text-primary placeholder:text-text-muted text-sm focus:outline-none focus:border-accent-blue/50 focus:ring-1 focus:ring-accent-blue/20 transition-colors"
             id="topic-search-input"
-            aria-label="Filter topics"
+            aria-label="筛选话题"
             aria-controls="topic-list"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              aria-label="Clear topic filter"
+              aria-label="清除话题筛选"
               className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary transition-colors"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -288,7 +288,7 @@ export function TopicInspector() {
       {/* Footer with result count */}
       {(searchQuery || typeFilter) && totalShown > 0 && (
         <div className="px-6 py-2 border-t border-border text-text-muted text-xs">
-          Showing {totalShown} of {totalAll} topics
+          Showing {totalShown} of {totalAll} 话题
         </div>
       )}
     </div>
@@ -379,7 +379,7 @@ function ViewToggle({
             : 'text-text-muted hover:text-text-secondary hover:bg-surface-hover border border-transparent'
         }`}
       >
-        List
+        列表
       </button>
       <button
         onClick={() => setViewMode('tree')}
@@ -390,7 +390,7 @@ function ViewToggle({
             : 'text-text-muted hover:text-text-secondary hover:bg-surface-hover border border-transparent'
         }`}
       >
-        Tree
+        树
       </button>
     </div>
   );
@@ -412,11 +412,11 @@ function OnboardingHint() {
       className="mx-4 mb-2 flex items-start gap-2.5 p-3 rounded-lg bg-accent-blue/10 border border-accent-blue/20 animate-fade-in"
     >
       <p className="flex-1 text-text-secondary text-xs leading-relaxed">
-        Click any topic to open more panels. Drag a panel header to rearrange them.
+        点击任意话题打开更多面板，拖动面板标题可重新排列。
       </p>
       <button
         onClick={dismiss}
-        aria-label="Dismiss"
+        aria-label="关闭"
         className="text-text-tertiary hover:text-text-primary flex-shrink-0 -mt-0.5"
       >
         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

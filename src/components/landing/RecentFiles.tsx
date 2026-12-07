@@ -61,7 +61,7 @@ export function RecentFiles({ onFile, onUrl, disabled }: RecentFilesProps) {
   };
 
   return (
-    <div className="recent-files" aria-label="Recently opened files">
+    <div className="recent-files" aria-label="最近打开的文件">
       <div className="recent-files__label">Recent</div>
       <ul className="recent-files__list">
         {visible.map((entry) => (

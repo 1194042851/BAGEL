@@ -68,7 +68,7 @@ function CompactStack({ root }: { root: LayoutNode }) {
   if (!active) return null;
   return (
     <div className="flex-1 flex flex-col min-h-0 min-w-0 p-2 gap-2">
-      <div role="tablist" aria-label="Open panels" className="flex gap-1.5 overflow-x-auto flex-shrink-0 pb-0.5" data-testid="compact-tabs">
+      <div role="tablist" aria-label="打开面板" className="flex gap-1.5 overflow-x-auto flex-shrink-0 pb-0.5" data-testid="compact-tabs">
         {leaves.map((leaf) => {
           const selected = leaf.id === active.id;
           const topic = leaf.topicName.split('/').filter(Boolean).pop() || leaf.topicName;
@@ -184,12 +184,12 @@ function Visualisation({ leaf }: { leaf: PanelLeaf }) {
   if (!Component) {
     return (
       <div className="flex-1 flex items-center justify-center text-text-muted text-xs p-4 text-center">
-        This layout has a "{leaf.kind}" panel, which this version of BAGEL does not have.
+        This layout has a "{leaf.kind}" 面板，这个版本的 BAGEL 没有。
       </div>
     );
   }
   return (
-    <Suspense fallback={<div className="flex-1 flex items-center justify-center text-text-muted text-xs">Loading...</div>}>
+    <Suspense fallback={<div className="flex-1 flex items-center justify-center text-text-muted text-xs">正在加载…</div>}>
       <Component {...props} />
     </Suspense>
   );

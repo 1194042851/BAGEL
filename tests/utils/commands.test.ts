@@ -93,7 +93,7 @@ describe('buildCommands', () => {
   });
 
   it('offers no topic commands when no bag is loaded', () => {
-    expect(buildCommands().some((c) => c.group === 'Topics')).toBe(false);
+    expect(buildCommands().some((c) => c.group === '话题')).toBe(false);
   });
 
   it('creates one topic command per panel option, matching the sidebar buttons', () => {
@@ -105,21 +105,21 @@ describe('buildCommands', () => {
     seedBag(topics);
 
     const commands = buildCommands();
-    const topicCommands = commands.filter((c) => c.group === 'Topics');
+    const topicCommands = commands.filter((c) => c.group === '话题');
 
     const expected = topics.reduce((sum, t) => sum + panelOptionsFor(t).length, 0);
     expect(topicCommands).toHaveLength(expected);
 
     // Spot-check the mapping rather than only the count.
     expect(
-      topicCommands.some((c) => c.label === 'Open /camera/image_raw in Image viewer'),
+      topicCommands.some((c) => c.label === '在图像查看器中打开 /camera/image_raw'),
     ).toBe(true);
-    expect(topicCommands.some((c) => c.label === 'Open /scan in 3D scene')).toBe(true);
+    expect(topicCommands.some((c) => c.label === '在3D 场景中打开 /scan')).toBe(true);
   });
 
   it('a topic command really opens the panel when run', () => {
     seedBag([makeTopic('/scan', 'sensor_msgs/msg/LaserScan')]);
-    const command = buildCommands().find((c) => c.label === 'Open /scan in 3D scene');
+    const command = buildCommands().find((c) => c.label === '在3D 场景中打开 /scan');
     expect(command).toBeDefined();
 
     command!.run();
@@ -135,7 +135,7 @@ describe('buildCommands', () => {
   it('adds a go-to command only when the query is purely a time', () => {
     seedBag([makeTopic('/scan', 'sensor_msgs/msg/LaserScan')]);
     expect(buildCommands('12.5').some((c) => c.id === 'goto:time')).toBe(true);
-    expect(buildCommands('12.5').find((c) => c.id === 'goto:time')!.label).toBe('Go to 12.5s');
+    expect(buildCommands('12.5').find((c) => c.id === 'goto:time')!.label).toBe('跳转到 12.5 秒');
     expect(buildCommands('open /scan').some((c) => c.id === 'goto:time')).toBe(false);
   });
 
@@ -164,9 +164,9 @@ describe('buildCommands', () => {
       ],
     });
 
-    const bookmarks = buildCommands().filter((c) => c.group === 'Go to' && c.id.startsWith('bookmark:'));
+    const bookmarks = buildCommands().filter((c) => c.group === '跳转' && c.id.startsWith('bookmark:'));
     expect(bookmarks).toHaveLength(2);
-    expect(bookmarks.map((b) => b.label)).toContain('Go to bookmark "crash"');
+    expect(bookmarks.map((b) => b.label)).toContain('跳转到书签“crash”');
   });
 
   it('a bookmark command seeks and shows the relative time', () => {
@@ -187,7 +187,7 @@ describe('buildCommands', () => {
       ],
     });
 
-    expect(buildCommands().some((c) => c.label === 'Apply layout preset "SLAM debug"')).toBe(true);
+    expect(buildCommands().some((c) => c.label === '应用布局预设“SLAM debug”')).toBe(true);
   });
 
   it('applies a preset when its command is run', () => {
@@ -270,7 +270,7 @@ describe('buildCommands', () => {
     for (const command of buildCommands()) {
       expect(typeof command.run, command.id).toBe('function');
       expect(command.label.length, command.id).toBeGreaterThan(0);
-      expect(['Topics', 'Actions', 'Go to'], command.id).toContain(command.group);
+      expect(['话题', '操作', '跳转', '导览'], command.id).toContain(command.group);
     }
   });
 });

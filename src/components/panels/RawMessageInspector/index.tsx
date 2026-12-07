@@ -41,7 +41,7 @@ export function RawMessageInspector({ panelId, topicName, type, bagId }: RawMess
       {showInitialLoading && <PanelLoadingState message="Decoding messages…" />}
       {error && !message && (
         <PanelErrorState
-          title="Failed to load messages"
+          title="无法加载消息"
           message={error}
           schemaTarget={{ typeName: type, topicName, panelKind: 'raw', bagId }}
         />
@@ -57,7 +57,7 @@ export function RawMessageInspector({ panelId, topicName, type, bagId }: RawMess
             ) : (
               <div className="text-text-muted whitespace-pre">
                 <div className="mb-2 text-accent-amber">
-                  Could not deserialize this message - type not in the built-in registry.
+                  无法反序列化此消息 - 类型不在内置注册表中。
                 </div>
                 <pre className="text-text-secondary">{placeholder}</pre>
               </div>
@@ -65,7 +65,7 @@ export function RawMessageInspector({ panelId, topicName, type, bagId }: RawMess
             {loading && (
               <div
                 className="absolute top-2 right-2 w-3.5 h-3.5 text-accent-blue animate-spin-slow"
-                title="Loading newer message…"
+                title="正在加载新消息..."
               >
                 <svg fill="none" viewBox="0 0 24 24">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />

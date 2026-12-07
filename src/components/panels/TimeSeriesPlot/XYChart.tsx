@@ -195,7 +195,7 @@ export function XYChart({ series, xLabel, playheadSec, equalScale, onSeek, canva
       />
       {!bounds && (
         <div className="absolute inset-0 flex items-center justify-center text-sm text-text-muted pointer-events-none">
-          No samples where both fields have a value.
+          没有两个字段都有值的样本。
         </div>
       )}
     </div>

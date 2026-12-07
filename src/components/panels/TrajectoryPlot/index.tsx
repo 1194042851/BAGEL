@@ -418,7 +418,7 @@ export function TrajectoryPlot({ panelId, topicName, type, bagId }: TrajectoryPl
       )}
       {error && (
         <PanelErrorState
-          title="Failed to load trajectory"
+          title="加载轨迹失败"
           message={error}
           schemaTarget={{ typeName: type, topicName, panelKind: 'trajectory', bagId }}
         />
@@ -458,15 +458,15 @@ export function TrajectoryPlot({ panelId, topicName, type, bagId }: TrajectoryPl
                 <button
                   onClick={resetView}
                   className="px-2 py-1 rounded-md text-xs mono bg-surface/80 border border-border hover:border-accent-blue/40 hover:text-accent-blue text-text-secondary transition-colors"
-                  title="Reset view"
+                  title="重置视图"
                 >
-                  Fit
+                  适应视图
                 </button>
               </div>
               {projected && navSatRef && (
                 <label
                   className="flex items-center gap-1.5 text-text-secondary text-xs mono bg-bg-primary/85 backdrop-blur px-2 py-1 rounded-md border border-border cursor-pointer hover:border-accent-blue/40"
-                  title="Toggle an OpenStreetMap tile underlay (fetches tiles from osm.org)"
+                  title="切换 OpenStreetMap 图块底层（从 osm.org 获取图块）"
                 >
                   <input
                     type="checkbox"
@@ -474,14 +474,14 @@ export function TrajectoryPlot({ panelId, topicName, type, bagId }: TrajectoryPl
                     onChange={(e) => setShowMapTiles(e.target.checked)}
                     className="accent-accent-blue"
                   />
-                  map tiles
+                  地图图块
                 </label>
               )}
             </div>
             <OverlayCard variant="subtle" className="absolute top-2 left-2 text-text-muted text-[10px] mono leading-tight px-2 py-1">
               <div>{source}</div>
               {projected && (
-                <div className="text-accent-amber">x/y in metres from first GPS fix</div>
+                <div className="text-accent-amber">x/y（距离第一次 GPS 定位以米为单位）</div>
               )}
               {projected && showMapTiles && (
                 <div className="text-text-tertiary">
@@ -507,7 +507,7 @@ export function TrajectoryPlot({ panelId, topicName, type, bagId }: TrajectoryPl
                 cursor: x = {hoverPoint.x.toFixed(2)}m · y = {hoverPoint.y.toFixed(2)}m
               </span>
             ) : (
-              <span>drag to pan · scroll to zoom</span>
+              <span>拖动平移·滚动缩放</span>
             )}
           </div>
         </div>

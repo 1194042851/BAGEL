@@ -34,7 +34,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryStat
       // readable in both themes, matching every other full-page state.
       return (
         <div className="min-h-screen bg-bg-primary p-8 text-accent-rose mono">
-          <h1 className="text-accent-amber text-lg font-semibold mb-4">BAGEL crashed - please report this</h1>
+          <h1 className="text-accent-amber text-lg font-semibold mb-4">BAGEL 崩溃 - 请报告此情况</h1>
           <pre className="whitespace-pre-wrap break-all text-sm">
             {this.state.error.message}
             {'\n\n'}
@@ -181,7 +181,7 @@ function EmbedApp() {
               <PanelGrid />
             ) : (
               <div className="flex-1 flex items-center justify-center p-6 text-text-muted text-sm text-center">
-                This link has no panels. Add a layout (p=) to the URL, or open it in BAGEL to explore {bag.fileName}.
+                此链接没有面板。请在 URL 中添加布局（p=），或在 BAGEL 中打开它来查看 {bag.fileName}.
               </div>
             )}
             <a
@@ -189,9 +189,9 @@ function EmbedApp() {
               target="_blank"
               rel="noopener noreferrer"
               className="absolute bottom-2 right-3 z-30 px-2 py-1 rounded-md text-[11px] mono border border-border bg-bg-primary/90 text-text-secondary hover:text-accent-blue hover:border-accent-blue/50 transition-colors shadow-panel"
-              title="Open this view in the full BAGEL app"
+              title="在完整的 BAGEL 应用程序中打开此视图"
             >
-              Open in BAGEL
+              在 BAGEL 中打开
             </a>
           </div>
           <Timeline />
@@ -317,22 +317,22 @@ function EmptyPanelState({ bag }: { bag: BagSummary }) {
         </svg>
       </div>
 
-      <h2 className="text-xl font-semibold text-text-primary mb-2">Bag file loaded</h2>
+      <h2 className="text-xl font-semibold text-text-primary mb-2">数据包加载完成</h2>
       <p className="text-text-secondary text-sm mb-6">{bag.fileName}</p>
 
       <div className="grid grid-cols-2 gap-3 mb-8">
-        <SummaryCard label="Duration" value={formatDuration(bag.duration)} color="blue" />
+        <SummaryCard label="时长" value={formatDuration(bag.duration)} color="blue" />
         <SummaryCard
-          label="Total Messages"
+          label="消息总数"
           value={bag.totalMessageCount.toLocaleString()}
           color="cyan"
         />
-        <SummaryCard label="Active Topics" value={`${activeTopics.length}`} color="violet" />
-        <SummaryCard label="Type Categories" value={`${typeCategories.size}`} color="emerald" />
+        <SummaryCard label="活跃话题" value={`${activeTopics.length}`} color="violet" />
+        <SummaryCard label="类型类别" value={`${typeCategories.size}`} color="emerald" />
       </div>
 
       <p className="text-text-muted text-sm">
-        Click any topic on the left to open a visualization panel.
+        点击左侧任意话题打开可视化面板。
       </p>
     </div>
   );

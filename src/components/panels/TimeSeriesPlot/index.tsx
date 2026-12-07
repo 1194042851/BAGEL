@@ -736,7 +736,7 @@ export function TimeSeriesPlot({ panelId, topicName, type, bagId }: TimeSeriesPl
       )}
       {error && (
         <PanelErrorState
-          title="Failed to load messages"
+          title="无法加载消息"
           message={error}
           schemaTarget={{ typeName: type, topicName, panelKind: 'plot', bagId }}
         />
@@ -790,13 +790,13 @@ export function TimeSeriesPlot({ panelId, topicName, type, bagId }: TimeSeriesPl
           )}
           {seriesSummary.length > 0 && (
             <table className="sr-only">
-              <caption>Numeric summary of visible series for {topicName}</caption>
+              <caption>可见曲线的数值摘要 {topicName}</caption>
               <thead>
                 <tr>
-                  <th>Series</th>
-                  <th>Min</th>
-                  <th>Max</th>
-                  <th>Last</th>
+                  <th>曲线</th>
+                  <th>最小</th>
+                  <th>最大</th>
+                  <th>最新</th>
                 </tr>
               </thead>
               <tbody>
@@ -886,7 +886,7 @@ export function TimeSeriesPlot({ panelId, topicName, type, bagId }: TimeSeriesPl
                     <button
                       onClick={() => handleRemoveExpr(e.id)}
                       className="ml-0.5 text-text-muted hover:text-accent-rose transition-colors"
-                      title="Remove expression"
+                      title="删除表达式"
                     >
                       ×
                     </button>
@@ -897,10 +897,10 @@ export function TimeSeriesPlot({ panelId, topicName, type, bagId }: TimeSeriesPl
               {!extraPickerVisible && (
                 <button
                   onClick={() => setExtraPickerVisible(true)}
-                  title="Plot a field from another topic on these axes"
+                  title="将其他话题的字段画到当前坐标轴"
                   className="flex items-center gap-1 px-2 py-1 rounded-md text-xs mono border border-dashed border-border text-text-muted hover:border-accent-blue/60 hover:text-accent-blue transition-colors"
                 >
-                  <span className="text-[10px] font-semibold">+</span> series
+                  <span className="text-[10px] font-semibold">+</span> 曲线
                 </button>
               )}
               {eulerOffers.map(({ prefix, defs }) => (
@@ -910,7 +910,7 @@ export function TimeSeriesPlot({ panelId, topicName, type, bagId }: TimeSeriesPl
                   title={`Plot roll, pitch and yaw (degrees) from ${prefix ? `${prefix}.x/y/z/w` : 'x/y/z/w'}`}
                   className="flex items-center gap-1 px-2 py-1 rounded-md text-xs mono border border-dashed border-border text-text-muted hover:border-accent-blue/60 hover:text-accent-blue transition-colors"
                 >
-                  <span className="text-[10px] font-semibold">+</span> roll/pitch/yaw
+                  <span className="text-[10px] font-semibold">+</span> 横滚/俯仰/偏航
                   {prefix && eulerOffers.length > 1 ? ` (${prefix.split('.').pop()})` : ''}
                 </button>
               ))}
@@ -918,7 +918,7 @@ export function TimeSeriesPlot({ panelId, topicName, type, bagId }: TimeSeriesPl
               {!exprInputVisible && (
                 <button
                   onClick={() => setExprInputVisible(true)}
-                  title="Add a math expression as a derived series"
+                  title="添加数学表达式作为派生曲线"
                   className="flex items-center gap-1 px-2 py-1 rounded-md text-xs mono border border-dashed border-border text-text-muted hover:border-accent-blue/60 hover:text-accent-blue transition-colors"
                 >
                   <span className="text-[10px] font-semibold">+</span> f(x)
@@ -930,22 +930,22 @@ export function TimeSeriesPlot({ panelId, topicName, type, bagId }: TimeSeriesPl
               <button
                 onClick={() => setStatsOpen((o) => !o)}
                 aria-pressed={statsOpen}
-                title="Min, max, mean, spread and RMS of the visible series over the range you are looking at"
+                title="当前范围内可见曲线的最小值、最大值、均值、离散度和均方根"
                 className={`px-2 py-1 rounded-md text-xs mono border transition-colors ${
                   statsOpen ? 'border-accent-blue/60 text-accent-blue bg-accent-blue/10' : 'border-border text-text-muted hover:border-border-hover'
                 }`}
               >
-                stats
+                统计
               </button>
               <label className="flex items-center gap-1 text-xs mono text-text-muted">
-                x axis
+                x 轴
                 <select
-                  aria-label="X axis"
+                  aria-label="X轴"
                   value={xyCol ? xyCol.name : ''}
                   onChange={(e) => updateSettings(panelId, { xyX: e.target.value || null })}
                   className="bg-bg-secondary border border-border rounded px-1.5 py-0.5 text-text-primary max-w-[160px]"
                 >
-                  <option value="">time</option>
+                  <option value="">时间</option>
                   {visibleColumns.map((c) => (
                     <option key={c.name} value={c.name}>
                       {c.name}
@@ -954,13 +954,13 @@ export function TimeSeriesPlot({ panelId, topicName, type, bagId }: TimeSeriesPl
                 </select>
               </label>
               {xyMode && (
-                <label className="flex items-center gap-1 text-xs mono text-text-muted cursor-pointer" title="Same scale on both axes, so a circle in the data stays a circle">
+                <label className="flex items-center gap-1 text-xs mono text-text-muted cursor-pointer" title="两个轴上的比例相同，因此数据中的圆仍然是圆">
                   <input type="checkbox" checked={settings.xyEqual} onChange={(e) => updateSettings(panelId, { xyEqual: e.target.checked })} />
-                  equal scale
+                  等比例
                 </label>
               )}
               <span className="text-text-muted text-xs mono hidden @lg/panel:inline">export view:</span>
-              <button onClick={exportCsv} title="Visible range as CSV" className={EXPORT_BTN}>csv</button>
+              <button onClick={exportCsv} title="可见范围导出为 CSV" className={EXPORT_BTN}>csv</button>
               <button
                 onClick={exportSvg}
                 disabled={xyMode}
@@ -969,14 +969,14 @@ export function TimeSeriesPlot({ panelId, topicName, type, bagId }: TimeSeriesPl
               >
                 svg
               </button>
-              <button onClick={exportPng} title="Chart image" className={EXPORT_BTN}>png</button>
+              <button onClick={exportPng} title="图表图像" className={EXPORT_BTN}>png</button>
             </div>
 
             {statsOpen && viewRange && (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs mono tabular-nums" data-testid="plot-stats">
                   <caption className="text-left text-text-muted pb-1">
-                    {viewRange.min.toFixed(2)}s to {viewRange.max.toFixed(2)}s ({(viewRange.max - viewRange.min).toFixed(2)}s)
+                    {viewRange.min.toFixed(2)}到 {viewRange.max.toFixed(2)}s ({(viewRange.max - viewRange.min).toFixed(2)}s)
                     {settings.xRange ? '' : ' - drag the chart to zoom'}
                   </caption>
                   <thead>
@@ -997,7 +997,7 @@ export function TimeSeriesPlot({ panelId, topicName, type, bagId }: TimeSeriesPl
                       </tr>
                     ))}
                     {statsRows.length === 0 && (
-                      <tr><td colSpan={7} className="text-text-muted py-1">No samples in this range.</td></tr>
+                      <tr><td colSpan={7} className="text-text-muted py-1">此范围内没有数据。</td></tr>
                     )}
                   </tbody>
                 </table>
@@ -1025,20 +1025,20 @@ export function TimeSeriesPlot({ panelId, topicName, type, bagId }: TimeSeriesPl
                       if (ev.key === 'Enter') { ev.preventDefault(); handleAddExpr(); }
                       if (ev.key === 'Escape') { setExprInputVisible(false); setExprDraft(''); setExprError(null); }
                     }}
-                    placeholder="e.g. sqrt(linear.x^2 + linear.y^2)"
+                    placeholder="例如sqrt(线性.x^2 + 线性.y^2)"
                     className="flex-1 bg-surface border border-border rounded-md px-2 py-1 text-xs mono text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-blue/60"
                   />
                   <button
                     onClick={handleAddExpr}
                     className="px-2 py-1 rounded-md text-xs mono bg-accent-blue/10 border border-accent-blue/40 text-accent-blue hover:bg-accent-blue/15 transition-colors"
                   >
-                    Add
+                    添加
                   </button>
                   <button
                     onClick={() => { setExprInputVisible(false); setExprDraft(''); setExprError(null); }}
                     className="px-2 py-1 rounded-md text-xs mono border border-border text-text-muted hover:border-border-hover transition-colors"
                   >
-                    Cancel
+                    取消
                   </button>
                 </div>
                 {exprError && (
@@ -1062,7 +1062,7 @@ export function TimeSeriesPlot({ panelId, topicName, type, bagId }: TimeSeriesPl
               </span>
             )}
           </span>
-          <span className="truncate min-w-0" title="relative t in seconds from first message">relative t in seconds from first message</span>
+          <span className="truncate min-w-0" title="相对第一条消息的时间（秒）">相对第一条消息的时间（秒）</span>
         </div>
       )}
     </PanelShell>

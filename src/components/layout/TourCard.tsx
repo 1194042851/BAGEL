@@ -30,14 +30,14 @@ export function TourCard() {
     return (
       <div role="alert" className="fixed z-[90] bottom-20 right-4 max-w-sm rounded-xl border border-accent-rose/40 bg-bg-secondary p-3 text-xs text-text-secondary shadow-panel">
         <p>{error}</p>
-        <button type="button" onClick={close} className="mt-2 text-accent-blue hover:underline">Dismiss</button>
+        <button type="button" onClick={close} className="mt-2 text-accent-blue hover:underline">关闭</button>
       </div>
     );
   }
   if (loading && !tour) {
     return (
       <div role="status" className="fixed z-[90] bottom-20 right-4 rounded-xl border border-border bg-bg-secondary px-3 py-2 text-xs text-text-secondary shadow-panel">
-        Loading tour...
+        正在加载导览…
       </div>
     );
   }
@@ -56,7 +56,7 @@ export function TourCard() {
           <div className="text-[10px] mono uppercase tracking-wider text-accent-blue truncate">{tour.title}</div>
           <h2 className="text-sm font-semibold text-text-primary mt-0.5" data-testid="tour-step-title">{step.title}</h2>
         </div>
-        <button type="button" onClick={close} aria-label="End tour" title="End tour (Esc)" className="text-text-tertiary hover:text-text-primary text-lg leading-none px-1">
+        <button type="button" onClick={close} aria-label="结束导览" title="End tour (Esc)" className="text-text-tertiary hover:text-text-primary text-lg leading-none px-1">
           ×
         </button>
       </div>

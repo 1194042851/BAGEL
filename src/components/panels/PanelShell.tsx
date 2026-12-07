@@ -261,7 +261,7 @@ export function PanelShell({
             onClick={() => setIsClosing(true)}
             disabled={isClosing}
             className="w-7 h-7 rounded-md flex items-center justify-center text-text-tertiary hover:text-text-primary hover:bg-surface-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 disabled:opacity-50"
-            title="Close panel (Esc)"
+            title="关闭面板（Esc）"
             aria-label={`Close ${KIND_LABELS[kind]} panel for ${topicName}`}
             id={`close-panel-${panelId}`}
           >
@@ -378,15 +378,15 @@ function ExportMenu({
       <button
         onClick={() => setOpen((o) => !o)}
         className="ml-1 px-2 h-7 rounded-md flex items-center gap-1 text-xs text-text-tertiary hover:text-text-primary hover:bg-surface-hover transition-colors border border-transparent hover:border-border focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60"
-        title="Export topic data"
-        aria-label="Export topic data"
+        title="导出话题数据"
+        aria-label="导出话题数据"
         aria-expanded={open}
         aria-haspopup="menu"
       >
         <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 12V4m0 0l-4 4m4-4l4 4" />
         </svg>
-        <span className="hidden @md/panel:inline">Export</span>
+        <span className="hidden @md/panel:inline">导出</span>
       </button>
       {open && (
         <>
@@ -412,7 +412,7 @@ function ExportMenu({
               First {EXPORT_MESSAGE_LIMIT.toLocaleString()} messages.
               {kind === 'image' && (
                 <div className="text-text-tertiary/80 mt-0.5">
-                  Images: NDJSON only (binary payloads base64-encoded).
+                  图像：仅限 NDJSON（二进制有效负载 base64 编码）。
                 </div>
               )}
             </div>

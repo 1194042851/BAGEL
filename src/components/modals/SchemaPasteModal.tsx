@@ -125,7 +125,7 @@ export function SchemaPasteModal() {
           definition for this type i.e., primary type at the top, then every
           dependency block separated by{' '}
           <code className="mono text-text-primary">=====</code>, the same form{' '}
-          <code className="mono text-text-primary">mcap convert</code> writes.
+          <code className="mono text-text-primary">mcap 转换</code> writes.
         </p>
         <details className="text-xs text-text-tertiary">
           <summary className="cursor-pointer hover:text-text-secondary select-none">
@@ -165,7 +165,7 @@ uint32 nanosec`}</pre>
             if (error) setError(null);
           }}
           onKeyDown={onTextareaKeyDown}
-          placeholder="Paste the .msg definition here…"
+          placeholder="在此粘贴 .msg 定义…"
           className="w-full h-64 px-3 py-2 rounded-md bg-bg-primary border border-border focus:border-accent-blue/60 focus:ring-1 focus:ring-accent-blue/30 focus:outline-none mono text-xs text-text-primary placeholder:text-text-muted resize-y"
           spellCheck={false}
           autoCorrect="off"
@@ -187,7 +187,7 @@ uint32 nanosec`}</pre>
           onClick={closeSchemaPaste}
           className="px-3 py-1.5 rounded-md text-sm text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60"
         >
-          Cancel
+          取消
         </button>
         <button
           onClick={onSave}

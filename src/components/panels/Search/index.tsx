@@ -176,7 +176,7 @@ export function SearchPanel({ panelId, topicName, type, bagId }: Props) {
           >
             <span className="text-xs text-text-muted">when</span>
             <select
-              aria-label="Field"
+              aria-label="字段"
               value={field}
               onChange={(e) => update(panelId, { field: e.target.value })}
               className={`${inputCls} max-w-[200px]`}
@@ -188,7 +188,7 @@ export function SearchPanel({ panelId, topicName, type, bagId }: Props) {
               ))}
             </select>
             <select
-              aria-label="Condition"
+              aria-label="条件"
               value={settings.op}
               onChange={(e) => update(panelId, { op: e.target.value as typeof settings.op })}
               className={inputCls}
@@ -201,7 +201,7 @@ export function SearchPanel({ panelId, topicName, type, bagId }: Props) {
             </select>
             {opInfo.needsValue && (
               <input
-                aria-label="Value"
+                aria-label="值"
                 value={settings.valueText}
                 onChange={(e) => update(panelId, { valueText: e.target.value })}
                 placeholder={settings.op === 'contains' ? 'text' : 'value'}
@@ -211,15 +211,15 @@ export function SearchPanel({ panelId, topicName, type, bagId }: Props) {
             {settings.op !== 'changes' && (
               <label
                 className="flex items-center gap-1 text-xs text-text-muted cursor-pointer"
-                title="Report where the condition becomes true, not every sample while it stays true"
+                title="报告条件成立的情况，而不是报告条件成立时的每个样本"
               >
                 <input type="checkbox" checked={settings.edge} onChange={(e) => update(panelId, { edge: e.target.checked })} />
-                only when it starts
+                仅当它开始时
               </label>
             )}
             {scan.status === 'scanning' ? (
               <button type="button" onClick={cancel} className="px-2.5 py-1 rounded-md text-xs border border-border text-text-secondary hover:border-border-hover">
-                Cancel
+                取消
               </button>
             ) : (
               <button
@@ -249,7 +249,7 @@ export function SearchPanel({ panelId, topicName, type, bagId }: Props) {
                 {scan.hits.length > 0 &&
                   (marksOnTimeline ? (
                     <button type="button" onClick={() => entry && clearAutoMarks(entry.id)} className="px-2 py-0.5 rounded border border-border hover:border-border-hover text-text-secondary">
-                      Clear timeline marks
+                      清除时间轴标记
                     </button>
                   ) : (
                     <button
@@ -258,7 +258,7 @@ export function SearchPanel({ panelId, topicName, type, bagId }: Props) {
                       title={`Add a tick on the timeline for each match (first ${MAX_AUTO_MARKS}). Replaces any marks already there.`}
                       className="px-2 py-0.5 rounded border border-accent-rose/50 text-accent-rose hover:bg-accent-rose/10"
                     >
-                      Mark on timeline
+                      在时间轴上标记
                     </button>
                   ))}
               </>
@@ -267,7 +267,7 @@ export function SearchPanel({ panelId, topicName, type, bagId }: Props) {
 
           <div className="flex-1 min-h-0 overflow-y-auto">
             {scan.status === 'done' && scan.hits.length === 0 && (
-              <div className="p-6 text-center text-sm text-text-muted">No message matched {scan.ranFor}.</div>
+              <div className="p-6 text-center text-sm text-text-muted">没有匹配的消息 {scan.ranFor}.</div>
             )}
             {scan.status === 'done' && scan.hits.length > 0 && (
               <ul className="text-xs mono" data-testid="search-results">
@@ -285,7 +285,7 @@ export function SearchPanel({ panelId, topicName, type, bagId }: Props) {
                 ))}
                 {scan.hits.length > MAX_ROWS && (
                   <li className="px-3 py-2 text-text-muted">
-                    Showing the first {MAX_ROWS} of {scan.hits.length.toLocaleString()}. All are marked if you use Mark on timeline.
+                    显示第一个 {MAX_ROWS} of {scan.hits.length.toLocaleString()}. All are marked if you use Mark on timeline.
                   </li>
                 )}
               </ul>

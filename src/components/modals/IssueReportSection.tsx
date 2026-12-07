@@ -69,7 +69,7 @@ export function IssueReportSection({ link, linkCarriesBag }: { link: string; lin
 
   return (
     <div className="rounded-lg border border-border p-3 text-xs">
-      <div className="font-medium text-text-primary text-sm">Issue report</div>
+      <div className="font-medium text-text-primary text-sm">发布报告</div>
       <p className="mt-1 text-text-secondary leading-relaxed">
         One zip to attach to a ticket: a clip of the bag ({zoomed ? 'the zoomed timeline window' : `${REPORT_HALF_WINDOW_SEC * 2} s around the playhead; zoom the timeline to pick another window`}),
         the link above, and a Health summary of every topic.

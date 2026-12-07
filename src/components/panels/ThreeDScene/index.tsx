@@ -1470,15 +1470,15 @@ export function ThreeDScene({ panelId, topicName, type, bagId }: ThreeDSceneProp
                 <button
                   onClick={handleResetPivot}
                   className="px-2 py-1 rounded-md text-xs mono bg-surface/80 border border-border hover:border-accent-blue/40 hover:text-accent-blue text-text-secondary transition-colors"
-                  title="Return orbit centre to the auto-fit point"
+                  title="将轨道中心返回到自动拟合点"
                 >
-                  Reset pivot
+                  重置枢轴
                 </button>
               )}
               <div
                 className="flex rounded-md overflow-hidden border border-border bg-surface/80"
                 role="group"
-                aria-label="Scene projection"
+                aria-label="场景投影"
               >
                 {(['orthographic', 'perspective'] as const).map((mode) => {
                   const active = projectionMode === mode;
@@ -1506,9 +1506,9 @@ export function ThreeDScene({ panelId, topicName, type, bagId }: ThreeDSceneProp
               <button
                 onClick={handleResetCamera}
                 className="px-2 py-1 rounded-md text-xs mono bg-surface/80 border border-border hover:border-accent-blue/40 hover:text-accent-blue text-text-secondary transition-colors"
-                title="Reset camera"
+                title="重置相机"
               >
-                Fit
+                适应视图
               </button>
               <button
                 type="button"
@@ -1522,7 +1522,7 @@ export function ThreeDScene({ panelId, topicName, type, bagId }: ThreeDSceneProp
                     ? 'px-2 py-1 rounded-md text-xs mono border border-accent-amber/60 bg-accent-amber/15 text-accent-amber'
                     : 'px-2 py-1 rounded-md text-xs mono bg-surface/80 border border-border hover:border-accent-blue/40 hover:text-accent-blue text-text-secondary transition-colors'
                 }
-                title="Measure the distance between two points (Esc clears)"
+                title="测量两点之间的距离（Esc 清除）"
               >
                 Measure
               </button>
@@ -1536,7 +1536,7 @@ export function ThreeDScene({ panelId, topicName, type, bagId }: ThreeDSceneProp
                       ? 'px-2 py-1 rounded-md text-xs mono border border-accent-rose/60 bg-accent-rose/15 text-accent-rose'
                       : 'px-2 py-1 rounded-md text-xs mono bg-surface/80 border border-border hover:border-accent-rose/40 hover:text-accent-rose text-text-secondary transition-colors'
                   }
-                  title="Send the robot a navigation goal: drag on the floor to place it and aim it (needs Robot control enabled)"
+                  title="向机器人发送导航目标：在地板上拖动以放置它并瞄准它（需要启用机器人控制）"
                 >
                   Goal
                 </button>
@@ -1546,7 +1546,7 @@ export function ThreeDScene({ panelId, topicName, type, bagId }: ThreeDSceneProp
               <span>zoom</span>
               <input
                 type="range"
-                aria-label="Zoom"
+                aria-label="缩放"
                 min={Math.log2(MIN_ZOOM_LEVEL)}
                 max={Math.log2(MAX_ZOOM_LEVEL)}
                 step={0.05}
@@ -1683,7 +1683,7 @@ export function ThreeDScene({ panelId, topicName, type, bagId }: ThreeDSceneProp
               role="status"
             >
               {!controlArmed ? (
-                <div>Turn on Robot control (toolbar) to send goals.</div>
+                <div>打开机器人控制（工具栏）以发送目标。</div>
               ) : goal.pending ? (
                 <>
                   <div data-testid="goal-text">{formatGoal(goal.pending)}</div>
@@ -1691,20 +1691,20 @@ export function ThreeDScene({ panelId, topicName, type, bagId }: ThreeDSceneProp
                     <input
                       value={goal.topic}
                       onChange={(e) => goal.setTopic(e.target.value)}
-                      aria-label="Goal topic"
+                      aria-label="目标话题"
                       spellCheck={false}
                       className="flex-1 min-w-0 bg-bg-primary border border-border rounded px-1.5 py-0.5 text-text-primary"
                     />
                     <button type="button" onClick={goal.send} className="px-2 py-0.5 rounded border border-accent-rose/60 bg-accent-rose/20 text-text-primary">
-                      Send goal
+                      发送目标
                     </button>
                     <button type="button" onClick={goal.cancel} className="px-2 py-0.5 rounded border border-border hover:border-accent-blue/40">
-                      Cancel
+                      取消
                     </button>
                   </div>
                 </>
               ) : (
-                <div>Drag on the floor from where the robot should go toward the way it should face.</div>
+                <div>在地板上从机器人应该走的地方拖向它应该面对的方向。</div>
               )}
               {goal.message && <div className={goal.message.ok ? 'text-accent-emerald' : 'text-accent-amber'} data-testid="goal-message">{goal.message.text}</div>}
             </div>
@@ -1739,12 +1739,12 @@ export function ThreeDScene({ panelId, topicName, type, bagId }: ThreeDSceneProp
             )}
             {noTf && (
               <div className="text-text-tertiary" data-testid="no-tf-note">
-                no /tf in this bag: drawn in its own frame
+                此数据包中没有 /tf：在各自坐标系中绘制
               </div>
             )}
             {isCloud && (
               <div className="text-text-tertiary mt-0.5 hidden @sm/panel:block">
-                shift+click sets orbit centre
+                Shift+单击设置轨道中心
               </div>
             )}
           </OverlayCard>

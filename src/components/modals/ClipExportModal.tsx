@@ -136,7 +136,7 @@ export function ClipExportModal() {
 
   return (
     <ModalShell
-      title="Export Clip"
+      title="导出片段"
       subtitle="Render a panel frame-by-frame and download as a PNG zip or video"
       onClose={isRunning ? () => {} : close}
       width="sm"
@@ -144,7 +144,7 @@ export function ClipExportModal() {
       <div className="px-6 py-4 space-y-5">
         {panelIds.length === 0 ? (
           <p className="text-text-muted text-sm text-center py-4">
-            No capturable panels open. Open an Image, Plot, Trajectory, or 3D Scene panel first.
+            没有打开可捕获的面板。首先打开图像、绘图、轨迹或 3D 场景面板。
           </p>
         ) : (
           <>
@@ -167,7 +167,7 @@ export function ClipExportModal() {
 
             {/* Time range */}
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-text-secondary">Time range</label>
+              <label className="text-xs font-medium text-text-secondary">时间范围</label>
               <div className="flex items-center gap-2">
                 <input
                   type="number"
@@ -212,7 +212,7 @@ export function ClipExportModal() {
 
             {/* FPS */}
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-text-secondary">Frame rate</label>
+              <label className="text-xs font-medium text-text-secondary">帧率</label>
               <div className="flex items-center gap-1.5">
                 {FPS_OPTIONS.map((f) => (
                   <button
@@ -301,7 +301,7 @@ export function ClipExportModal() {
 
         {exportState.phase === 'done' && (
           <p className="text-xs text-accent-emerald mono">
-            Done - {exportState.total} frames written.
+            Done - {exportState.total} 写的帧。
           </p>
         )}
 
@@ -317,7 +317,7 @@ export function ClipExportModal() {
             onClick={() => { cancelRef.current = true; }}
             className="px-3 py-1.5 rounded-md text-xs border border-border text-text-secondary hover:border-accent-rose/40 hover:text-accent-rose transition-colors"
           >
-            Cancel
+            取消
           </button>
         ) : (
           <>
@@ -332,7 +332,7 @@ export function ClipExportModal() {
                 onClick={handleExport}
                 className="px-3 py-1.5 rounded-md text-xs bg-accent-blue/10 border border-accent-blue/40 text-accent-blue hover:bg-accent-blue/15 transition-colors"
               >
-                Export
+                导出
               </button>
             )}
           </>

@@ -41,63 +41,63 @@ export interface TopicCategory {
 export const TOPIC_CATEGORIES: TopicCategory[] = [
   {
     id: 'tf',
-    label: 'TF',
+    label: '坐标变换',
     matches: (t) => isTfTopic(t.name, t.type),
   },
   {
     id: 'images',
-    label: 'Images',
+    label: '图像',
     matches: (t) => isImageType(t.type) || isVideoType(t.type, t.name),
   },
   {
     id: 'camera-info',
-    label: 'Camera info',
+    label: '相机参数',
     matches: (t) => isCameraInfoType(t.type),
   },
   {
     id: 'clouds',
-    label: 'Point clouds',
+    label: '点云',
     matches: (t) => isCloudType(t.type),
   },
   {
     id: 'scans',
-    label: 'Laser scans',
+    label: '激光扫描',
     matches: (t) => isLaserScanType(t.type),
   },
   {
     id: 'maps',
-    label: 'Maps',
+    label: '地图',
     matches: (t) => isOccupancyGridType(t.type),
   },
   {
     id: 'markers',
-    label: 'Markers',
+    label: '标记',
     matches: (t) => isMarkerArrayType(t.type) || isMarkerType(t.type),
   },
   {
     id: 'trajectories',
-    label: 'Trajectories',
+    label: '轨迹',
     matches: (t) => isTrajectoryCapableType(t.type),
   },
   {
     id: 'splats',
-    label: 'Splats',
+    label: '高斯泼溅',
     matches: (t) => isSplatType(t.type),
   },
   {
     id: 'diagnostics',
-    label: 'Diagnostics',
+    label: '诊断',
     matches: (t) => isDiagnosticArrayType(t.type),
   },
   {
     id: 'logs',
-    label: 'Logs',
+    label: '日志',
     matches: (t) => isLogType(t.type),
   },
 ];
 
 export const OTHER_CATEGORY_ID = 'other';
-export const OTHER_CATEGORY_LABEL = 'Other';
+export const OTHER_CATEGORY_LABEL = '其他';
 
 /** The category id a topic belongs to, `other` when nothing matches. */
 export function topicCategoryOf(topic: TopicInfo): string {

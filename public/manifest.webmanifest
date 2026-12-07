@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "BAGEL: ROS bag explorer",
+  "name": "BAGEL：ROS 数据包查看器",
   "short_name": "BAGEL",
-  "description": "Explore ROS 1 and ROS 2 recordings locally, with no upload.",
+  "description": "在本地查看 ROS 1 和 ROS 2 数据包，无需上传。",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

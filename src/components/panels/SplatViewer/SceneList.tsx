@@ -47,7 +47,7 @@ export function SceneList({ scenes, active, onPick, onRemove, onAddFiles, adding
           onClick={() => input.current?.click()}
           disabled={adding}
           className="px-1.5 py-0.5 rounded border border-border hover:border-accent-blue/40 hover:text-accent-blue disabled:opacity-50 transition-colors"
-          title="Add another splat file to this scene (or drop one on the panel)"
+          title="添加另一个 splat 文件到该场景（或将一个文件拖放到面板上）"
         >
           {adding ? 'Adding...' : 'Add splat'}
         </button>
@@ -66,7 +66,7 @@ export function SceneList({ scenes, active, onPick, onRemove, onAddFiles, adding
         />
       </div>
 
-      <ul className="flex flex-col gap-0.5" aria-label="Splat scenes">
+      <ul className="flex flex-col gap-0.5" aria-label="高斯泼溅场景">
         {scenes.map((scene, i) => (
           <li key={`${i}:${scene.name}`} className={`flex items-center gap-1 rounded px-1 py-0.5 ${i === active ? 'bg-accent-blue/15' : ''}`}>
             <button
@@ -86,7 +86,7 @@ export function SceneList({ scenes, active, onPick, onRemove, onAddFiles, adding
                 onClick={() => onRemove(i)}
                 className="text-text-muted hover:text-accent-rose flex-shrink-0 px-0.5"
                 aria-label={`Remove ${scene.name}`}
-                title="Remove this splat"
+                title="去掉这个贴图"
               >
                 x
               </button>
@@ -96,7 +96,7 @@ export function SceneList({ scenes, active, onPick, onRemove, onAddFiles, adding
       </ul>
 
       {transform && (
-        <div className="grid grid-cols-4 gap-1 pt-0.5" aria-label="Active scene position and scale">
+        <div className="grid grid-cols-4 gap-1 pt-0.5" aria-label="活动场景位置和比例">
           {AXES.map((axis) => (
             <label key={axis} className="flex flex-col gap-0.5">
               <span className="text-text-muted">{axis}</span>

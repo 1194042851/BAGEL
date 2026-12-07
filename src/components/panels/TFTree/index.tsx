@@ -277,7 +277,7 @@ function FrameSidebar({
         </div>
         <input
           type="text"
-          placeholder="Filter frames…"
+          placeholder="筛选坐标系…"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
           className="w-full px-2.5 py-1.5 rounded-md bg-surface border border-border text-text-primary placeholder:text-text-muted text-xs mono focus:outline-none focus:border-accent-blue/50 focus:ring-1 focus:ring-accent-blue/20 transition-colors"
@@ -328,14 +328,14 @@ function FrameSidebar({
                 <Vec3Row label="z" value={transform.sample.translation.z} />
               </div>
               <div>
-                <div className="text-text-tertiary text-[10px]">rotation (quat)</div>
+                <div className="text-text-tertiary text-[10px]">旋转（四）</div>
                 <Vec3Row label="x" value={transform.sample.rotation.x} />
                 <Vec3Row label="y" value={transform.sample.rotation.y} />
                 <Vec3Row label="z" value={transform.sample.rotation.z} />
                 <Vec3Row label="w" value={transform.sample.rotation.w} />
               </div>
               <div>
-                <div className="text-text-tertiary text-[10px]">rotation (euler °)</div>
+                <div className="text-text-tertiary text-[10px]">旋转（欧拉°）</div>
                 {(() => {
                   const e = quatToEuler(transform.sample.rotation);
                   return (
@@ -356,7 +356,7 @@ function FrameSidebar({
             </>
           ) : (
             <div className="text-text-muted">
-              No transform recorded for this frame - it's a root in the graph.
+              此坐标系没有记录变换，它是变换树的根节点。
             </div>
           )}
         </div>

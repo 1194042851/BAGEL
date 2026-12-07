@@ -14,7 +14,7 @@ export function AboutModal() {
   const setModal = useUiStore((s) => s.setModal);
   return (
     <ModalShell
-      title="About BAGEL"
+      title="关于百吉饼"
       subtitle={`Version ${APP_VERSION} · BAG ExpLoration for ROS1 & ROS2`}
       onClose={() => setModal(null)}
       width="md"
@@ -37,7 +37,7 @@ export function AboutModal() {
         </div>
 
         <div className="border-t border-border pt-4 space-y-2">
-          <h3 className="text-text-primary text-sm font-semibold">Built with</h3>
+          <h3 className="text-text-primary text-sm font-semibold">基于</h3>
           <p className="text-xs text-text-tertiary">
             React 19, TypeScript, Vite 8, Tailwind v4, Three.js, uPlot,
             @mcap/core, @foxglove/rosbag, @foxglove/rosmsg-serialization,
@@ -53,26 +53,26 @@ export function AboutModal() {
         <div className="border-t border-border pt-4 flex flex-wrap gap-2">
           <LinkButton href="https://github.com/Hussain004/BAGEL">
             <GithubIcon />
-            GitHub repository
+            GitHub 存储库
           </LinkButton>
           <LinkButton href="https://github.com/Hussain004/BAGEL/issues">
             <BugIcon />
-            Report an issue
+            报告问题
           </LinkButton>
           <LinkButton href="https://github.com/Hussain004/BAGEL/blob/main/LICENSE">
             <LicenseIcon />
-            MIT License
+            麻省理工学院许可证
           </LinkButton>
         </div>
 
         <div className="border-t border-border pt-4 text-xs text-text-tertiary">
-          Built by{' '}
+          建造者{' '}
           <span className="text-text-secondary">
-            Muhammad Hussain Habib
+            穆罕默德·侯赛因·哈比卜
           </span>{' '}
-          for the robotics community.
+          对于机器人社区。
           {' '}
-          Special thanks to my <a href="https://www.linkedin.com/in/muneeb-pervez/" target="_blank" rel="noopener noreferrer" className="text-text-secondary">HB</a> for alpha testing and feedback!
+          特别感谢我的 <a href="https://www.linkedin.com/in/muneeb-pervez/" target="_blank" rel="noopener noreferrer" className="text-text-secondary">HB</a> 用于 alpha 测试和反馈！
         </div>
       </div>
     </ModalShell>
@@ -107,7 +107,7 @@ function CustomSchemasSection() {
     <div className="border-t border-border pt-4 space-y-2">
       <div className="flex items-baseline justify-between">
         <h3 className="text-text-primary text-sm font-semibold">
-          Custom message schemas
+          自定义消息定义
         </h3>
         <span className="text-text-tertiary text-[10px]">
           {typeNames.length} saved
@@ -129,7 +129,7 @@ function CustomSchemasSection() {
             <button
               onClick={() => handleEdit(typeName)}
               className="text-text-tertiary hover:text-accent-blue text-[10px] underline decoration-dotted focus:outline-none focus-visible:text-accent-blue"
-              title="Edit this schema"
+              title="编辑此消息定义"
             >
               edit
             </button>
@@ -140,7 +140,7 @@ function CustomSchemasSection() {
                 }
               }}
               className="text-text-tertiary hover:text-accent-rose text-[10px] underline decoration-dotted focus:outline-none focus-visible:text-accent-rose"
-              title="Forget this schema"
+              title="删除此消息定义"
             >
               delete
             </button>
@@ -184,7 +184,7 @@ function SavedDefaultsSection() {
     <div className="border-t border-border pt-4 space-y-2">
       <div className="flex items-baseline justify-between">
         <h3 className="text-text-primary text-sm font-semibold">
-          Saved Display defaults
+          保存的显示默认值
         </h3>
         <div className="flex items-center gap-2">
           <span className="text-text-tertiary text-[10px]">
@@ -197,9 +197,9 @@ function SavedDefaultsSection() {
               }
             }}
             className="text-text-tertiary hover:text-accent-rose text-[10px] underline decoration-dotted focus:outline-none focus-visible:text-accent-rose"
-            title="Forget every saved default - future panels will use built-in defaults"
+            title="忘记每个保存的默认值 - 未来的面板将使用内置默认值"
           >
-            clear all
+            全部清除
           </button>
         </div>
       </div>

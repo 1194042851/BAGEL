@@ -262,7 +262,7 @@ export function ControlsCard({
           <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
           <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
-        <span>Display</span>
+        <span>显示</span>
         {selectedOverlayCount > 0 && (
           <span className="text-accent-cyan text-[10px]">
             {selectedOverlayCount + 1} layers
@@ -274,7 +274,7 @@ export function ControlsCard({
         <div className="p-2.5 space-y-2 max-h-[60vh] overflow-y-auto">
           {hasPointCloudLayer && (
             <div>
-              <div className="text-text-tertiary text-[10px] mb-1">color by</div>
+              <div className="text-text-tertiary text-[10px] mb-1">颜色由</div>
               <div className="flex gap-1 flex-wrap">
                 {colorModesFor(cloudFields).map((m) => (
                   <button
@@ -295,7 +295,7 @@ export function ControlsCard({
           )}
           {sceneKind === 'laserscan' && (
             <div>
-              <div className="text-text-tertiary text-[10px] mb-1">scan color</div>
+              <div className="text-text-tertiary text-[10px] mb-1">扫描颜色</div>
               <div className="flex items-center gap-2">
                 <input
                   type="color"
@@ -318,7 +318,7 @@ export function ControlsCard({
                       ? 'px-2 py-0.5 rounded border border-accent-blue/40 text-accent-blue'
                       : 'px-2 py-0.5 rounded border border-border text-text-secondary hover:border-accent-blue/40'
                   }
-                  title="Use the decoded range gradient"
+                  title="使用解码的范围梯度"
                 >
                   range
                 </button>
@@ -328,12 +328,12 @@ export function ControlsCard({
           {hasPointLayer && (
             <div>
               <div className="flex items-center justify-between text-text-tertiary text-[10px] mb-1">
-                <span>point size</span>
+                <span>点大小</span>
                 <span className="text-text-secondary">{pointSize.toFixed(1)}px</span>
               </div>
               <input
                 type="range"
-                aria-label="Point size"
+                aria-label="点大小"
                 min={0.2}
                 max={8}
                 step={0.1}
@@ -346,19 +346,19 @@ export function ControlsCard({
           {hasMapLayer && (
             <div>
               <div className="flex items-center justify-between text-text-tertiary text-[10px] mb-1">
-                <span>map alpha</span>
+                <span>阿尔法地图</span>
                 <span className="text-text-secondary">{Math.round(mapAlpha * 100)}%</span>
               </div>
               <input
                 type="range"
-                aria-label="Map alpha"
+                aria-label="地图透明度"
                 min={0.05}
                 max={1}
                 step={0.05}
                 value={mapAlpha}
                 onChange={(e) => setMapAlpha(Number(e.target.value))}
                 className="w-full accent-accent-blue"
-                title="Global fade on top of the per-cell unknown/free/occupied ramp"
+                title="每个单元未知/空闲/占用斜坡顶部的全局淡入淡出"
               />
             </div>
           )}
@@ -427,7 +427,7 @@ export function ControlsCard({
                     onChange={(e) => setPoseFlattenOrientation(e.target.checked)}
                     className="accent-accent-blue"
                   />
-                  <span title="Ignore roll/pitch so IMU noise doesn't tilt the marker in a top-down view">
+                  <span title="忽略横滚/俯仰，这样 IMU 噪声就不会在自上而下的视图中倾斜标记">
                     flatten
                   </span>
                 </label>
@@ -438,13 +438,13 @@ export function ControlsCard({
                     onChange={(e) => setShowPoseAxesTripod(e.target.checked)}
                     className="accent-accent-blue"
                   />
-                  orientation axes
+                  方向轴
                 </label>
               </div>
               <div className="flex items-center gap-2 mt-1">
                 <input
                   type="color"
-                  aria-label="Pose color"
+                  aria-label="位姿颜色"
                   value={poseColor ?? bagColor}
                   onChange={(event) => setPoseColor(event.target.value)}
                   onFocus={(e) => e.currentTarget.scrollIntoView({ block: 'center' })}
@@ -459,7 +459,7 @@ export function ControlsCard({
                       ? 'px-2 py-0.5 rounded border border-accent-blue/40 text-accent-blue'
                       : 'px-2 py-0.5 rounded border border-border text-text-secondary hover:border-accent-blue/40'
                   }
-                  title="Use this bag's color"
+                  title="使用这个包的颜色"
                 >
                   auto
                 </button>
@@ -497,12 +497,12 @@ export function ControlsCard({
             onToggle={setSectionCoordFrameOpen}
           >
             <div>
-              <div className="text-text-tertiary text-[10px] mb-1">up axis</div>
+              <div className="text-text-tertiary text-[10px] mb-1">上轴</div>
               <select
                 value={upAxis}
                 onChange={(e) => setUpAxis(e.target.value as UpAxis)}
                 className="w-full px-2 py-1 rounded-md bg-surface border border-border text-text-primary text-xs mono focus:outline-none focus:border-accent-blue/50"
-                title="Rotates the cloud so the chosen source-frame axis points up in the rendered scene"
+                title="旋转云，使所选源帧轴在渲染场景中指向上方"
               >
                 {UP_AXIS_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -513,7 +513,7 @@ export function ControlsCard({
             </div>
             {!noTf && allFrames.length > 0 && (
               <div>
-                <div className="text-text-tertiary text-[10px] mb-1">world frame</div>
+                <div className="text-text-tertiary text-[10px] mb-1">世界坐标系</div>
                 <select
                   value={worldFrame ?? ''}
                   onChange={(e) => setWorldFrame(e.target.value)}
@@ -544,7 +544,7 @@ export function ControlsCard({
                       onChange={(e) => setRangeLimitOn(e.target.checked)}
                       className="accent-accent-blue"
                     />
-                    limit range
+                    限制范围
                   </span>
                   <span className="text-text-tertiary text-[10px]">
                     {rangeLimitOn ? `${maxRange.toFixed(0)} m` : 'off'}
@@ -552,7 +552,7 @@ export function ControlsCard({
                 </label>
                 <input
                   type="range"
-                  aria-label="Maximum range"
+                  aria-label="最大距离"
                   min={1}
                   max={200}
                   step={1}
@@ -570,7 +570,7 @@ export function ControlsCard({
                     onChange={(e) => setClipBoxOn(e.target.checked)}
                     className="accent-accent-blue"
                   />
-                  clip box
+                  夹盒
                 </label>
                 {clipBoxOn && (
                   <div className="space-y-1">
@@ -592,7 +592,7 @@ export function ControlsCard({
                       </div>
                     ))}
                     <p className="text-text-muted text-[9px] leading-tight pt-0.5">
-                      empty = no clip on that side
+                      空 = 那一侧没有夹子
                     </p>
                   </div>
                 )}
@@ -621,7 +621,7 @@ export function ControlsCard({
                     <button
                       onClick={onClearAccumulator}
                       className="text-text-tertiary hover:text-accent-rose text-[10px] underline decoration-dotted"
-                      title="Clear accumulated points"
+                      title="清除累积积分"
                     >
                       clear
                     </button>
@@ -654,14 +654,14 @@ export function ControlsCard({
                 {accumMode === 'voxel' && (
                   <div>
                     <div className="flex items-center justify-between text-text-tertiary text-[10px] mb-1">
-                      <span>voxel size</span>
+                      <span>体素大小</span>
                       <span className="text-text-secondary">
                         {voxelSize < 1 ? `${(voxelSize * 100).toFixed(0)} cm` : `${voxelSize.toFixed(2)} m`}
                       </span>
                     </div>
                     <input
                       type="range"
-                      aria-label="Voxel size"
+                      aria-label="体素大小"
                       min={0.05}
                       max={2.0}
                       step={0.05}
@@ -674,14 +674,14 @@ export function ControlsCard({
                 )}
                 <div>
                   <div className="flex items-center justify-between text-text-tertiary text-[10px] mb-1">
-                    <span>per-frame pts</span>
+                    <span>每帧点数</span>
                     <span className="text-text-secondary">
                       {accumPerFrame >= 1000 ? `${(accumPerFrame / 1000).toFixed(0)}k` : accumPerFrame}
                     </span>
                   </div>
                   <input
                     type="range"
-                    aria-label="Accumulator points per frame"
+                    aria-label="每帧累加点"
                     min={1000}
                     max={500_000}
                     step={5000}
@@ -695,12 +695,12 @@ export function ControlsCard({
                   <div className="flex items-center justify-between text-text-tertiary text-[10px] mb-1">
                     <span>budget</span>
                     <span className="text-text-secondary">
-                      {(accumBudget / 1_000_000).toFixed(1)}M pts
+                      {(accumBudget / 1_000_000).toFixed(1)}百万分
                     </span>
                   </div>
                   <input
                     type="range"
-                    aria-label="Accumulator point budget"
+                    aria-label="累积点预算"
                     min={250_000}
                     max={10_000_000}
                     step={250_000}
@@ -722,7 +722,7 @@ export function ControlsCard({
                 )}
                 {accumulating && noTf && (
                   <div className="text-accent-amber/80 text-[10px] leading-tight">
-                    no /tf - frames will overlap in the sensor frame
+                    no /tf - 帧将在传感器帧中重叠
                   </div>
                 )}
               </div>
@@ -743,7 +743,7 @@ export function ControlsCard({
                     onChange={(e) => setShowRobotMarkers(e.target.checked)}
                     className="accent-accent-blue"
                   />
-                  robot markers
+                  机器人标记
                   <span className="text-text-tertiary text-[10px]">
                     (colored puck per loaded bag)
                   </span>
@@ -752,7 +752,7 @@ export function ControlsCard({
               {spatialOverlayCandidates.length > 0 && (
                 <div>
                   <div className="flex items-center justify-between text-text-tertiary text-[10px] mb-1">
-                    <span>scene topics</span>
+                    <span>场景话题</span>
                     <span>{selectedOverlayCount + 1} layers</span>
                   </div>
                   <div className="max-h-60 overflow-y-auto space-y-1.5 pr-1">
@@ -917,7 +917,7 @@ export function ControlsCard({
                                   }
                                   className="accent-accent-cyan"
                                 />
-                                flatten (ignore roll/pitch)
+                                展平（忽略滚动/俯仰）
                               </label>
                               <div className="flex items-center gap-1.5">
                                 <input
@@ -955,7 +955,7 @@ export function ControlsCard({
                     })}
                   </div>
                   <div className="text-text-tertiary text-[10px] leading-tight mt-1">
-                    Layers use TF to align with the selected world frame.
+                    图层使用 TF 与选定的世界坐标系对齐。
                   </div>
                 </div>
               )}
@@ -967,9 +967,9 @@ export function ControlsCard({
                       <button
                         onClick={onShowAllNamespaces}
                         className="text-text-tertiary hover:text-accent-blue underline decoration-dotted"
-                        title="Show every namespace again"
+                        title="再次显示每个命名空间"
                       >
-                        show all
+                        显示全部
                       </button>
                     )}
                   </div>
@@ -1018,7 +1018,7 @@ export function ControlsCard({
                       onChange={(e) => setRobotHidden(!e.target.checked)}
                       className="accent-accent-blue"
                     />
-                    robot model
+                    机器人模型
                   </label>
                   {!robotHasJointStates && (
                     <div className="text-text-tertiary text-[10px] mt-0.5">
@@ -1030,7 +1030,7 @@ export function ControlsCard({
                       className="text-accent-amber/80 text-[10px] leading-tight mt-0.5"
                       title={robotWarnings.map((w) => w.message).join('\n')}
                     >
-                      {robotWarnings.length} model warning
+                      {robotWarnings.length} 模型警告
                       {robotWarnings.length === 1 ? '' : 's'} (hover for details)
                     </div>
                   )}
@@ -1040,7 +1040,7 @@ export function ControlsCard({
                 <div>
                   <label
                     className="flex items-center gap-1.5 text-text-secondary cursor-pointer"
-                    title="Render a wireframe pyramid in each camera's optical frame, sized by its CameraInfo intrinsics"
+                    title="在每个相机的光学坐标系中渲染线框视锥，大小由 CameraInfo 内参确定"
                   >
                     <input
                       type="checkbox"
@@ -1048,7 +1048,7 @@ export function ControlsCard({
                       onChange={(e) => setCameraFrustumsOn(e.target.checked)}
                       className="accent-accent-cyan"
                     />
-                    camera frustums{' '}
+                    相机视锥体{' '}
                     <span className="text-text-tertiary">({cameraFrustumCount})</span>
                   </label>
                   {cameraFrustumsOn && (
@@ -1062,7 +1062,7 @@ export function ControlsCard({
                         value={cameraFrustumFar}
                         onChange={(e) => setCameraFrustumFar(Number(e.target.value))}
                         className="flex-1 accent-accent-cyan"
-                        aria-label="Camera frustum far plane distance"
+                        aria-label="相机视锥体远平面距离"
                       />
                       <span className="text-text-secondary mono w-10 text-right">
                         {cameraFrustumFar.toFixed(1)}m
@@ -1110,7 +1110,7 @@ export function ControlsCard({
                 className="text-text-tertiary hover:text-accent-rose underline decoration-dotted"
                 title={`Forget the saved default for ${sceneKindLabel}. Future panels fall back to built-in defaults.`}
               >
-                clear saved
+                清除已保存
               </button>
             )}
           </div>
@@ -1120,7 +1120,7 @@ export function ControlsCard({
               className="flex-1 px-2 py-0.5 rounded-md transition-colors border border-border text-text-secondary hover:border-accent-blue/40 hover:text-accent-blue"
               title={`Persist this panel's current settings as the default for every new ${sceneKindLabel} panel (stored in your browser).`}
             >
-              save as default
+              保存为默认值
             </button>
             <button
               onClick={onResetToDefault}
@@ -1136,7 +1136,7 @@ export function ControlsCard({
           </div>
           {hasSavedDefault && (
             <div className="text-text-tertiary text-[10px] leading-tight">
-              saved default in effect for new panels
+              保存的默认值对新面板生效
             </div>
           )}
         </div>

@@ -90,7 +90,7 @@ export function ShareModal() {
 
   return (
     <ModalShell
-      title="Share this view"
+      title="分享此视图"
       subtitle={shareable ? 'Anyone with this link opens the same bag, layout, and playhead.' : undefined}
       onClose={() => setModal(null)}
       width="lg"
@@ -98,7 +98,7 @@ export function ShareModal() {
       <div className="flex flex-col gap-5">
         {!shareable && (
           <div className="rounded-lg border border-accent-amber/40 bg-accent-amber/10 p-3 text-xs leading-relaxed">
-            <strong className="text-accent-amber">This bag is a local file.</strong>{' '}
+            <strong className="text-accent-amber">这是本地数据包。</strong>{' '}
             <span className="text-text-secondary">
               A link can carry the layout and playhead, but it cannot carry the file itself.
               The link below still works for you: reopening it restores your layout, and you
@@ -143,12 +143,12 @@ export function ShareModal() {
         />
 
         <div className="border-t border-border pt-4">
-          <h3 className="text-sm font-medium text-text-primary mb-1">Check a dataset host</h3>
+          <h3 className="text-sm font-medium text-text-primary mb-1">检查数据集主机</h3>
           <p className="text-xs text-text-tertiary mb-3 leading-relaxed">
             Remote bags stream with HTTP Range requests, so the host needs CORS
             headers, an exposed <code className="mono">Content-Length</code>, and working
             Range support. Most failures look identical in the browser
-            (<code className="mono">TypeError: Failed to fetch</code>), so this probe
+            (<code className="mono">类型错误：获取失败</code>), so this probe
             names the specific missing header. See{' '}
             <a
               href={DATASET_HOSTING_DOC_URL}
@@ -158,7 +158,7 @@ export function ShareModal() {
             >
               docs/DATASET_HOSTING.md
             </a>{' '}
-            for copy-paste configs for S3, GCS, R2, and nginx.
+            用于 S3、GCS、R2 和 nginx 的复制粘贴配置。
           </p>
 
           <div className="flex gap-2">
@@ -174,7 +174,7 @@ export function ShareModal() {
               }}
               placeholder="https://example.com/datasets/robot-run.mcap"
               className="flex-1 px-2.5 py-1.5 rounded-md bg-bg-primary border border-border text-xs mono text-text-primary focus:outline-none focus:border-accent-blue/60"
-              aria-label="Dataset URL to check"
+              aria-label="要检查的数据集 URL"
             />
             <button
               type="button"
@@ -194,7 +194,7 @@ export function ShareModal() {
               onClick={() => setProbeUrl(bagUrl)}
               className="mt-2 text-xs text-accent-blue hover:underline"
             >
-              Use the URL of the bag loaded right now
+              使用现在加载的包的 URL
             </button>
           )}
         </div>

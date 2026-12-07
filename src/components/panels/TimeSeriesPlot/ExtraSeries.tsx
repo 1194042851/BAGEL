@@ -129,7 +129,7 @@ export function ExtraSeriesPicker({ takenAliases, defaultBagId, onAdd, onCancel 
       <div className="flex flex-wrap items-center gap-2">
         {candidates.length > 1 && (
           <select
-            aria-label="Bag"
+            aria-label="数据包"
             value={entry?.id ?? ''}
             onChange={(e) => {
               setBagId(e.target.value);
@@ -148,10 +148,10 @@ export function ExtraSeriesPicker({ takenAliases, defaultBagId, onAdd, onCancel 
         <input
           autoFocus
           list="extra-series-topics"
-          aria-label="Topic"
+          aria-label="话题"
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
-          placeholder="topic, e.g. /cmd_vel"
+          placeholder="话题，例如 /cmd_vel"
           className={`${inputCls} flex-1 min-w-[140px]`}
         />
         <datalist id="extra-series-topics">
@@ -160,7 +160,7 @@ export function ExtraSeriesPicker({ takenAliases, defaultBagId, onAdd, onCancel 
           ))}
         </datalist>
         <select
-          aria-label="Field"
+          aria-label="字段"
           value={field}
           onChange={(e) => {
             setField(e.target.value);
@@ -169,7 +169,7 @@ export function ExtraSeriesPicker({ takenAliases, defaultBagId, onAdd, onCancel 
           disabled={fields.length === 0}
           className={`${inputCls} max-w-[200px]`}
         >
-          {fields.length === 0 && <option value="">{topicInfo ? (ready ? 'no numeric fields' : 'loading…') : 'field'}</option>}
+          {fields.length === 0 && <option value="">{topicInfo ? (ready ? '没有数值字段' : '加载中…') : '字段'}</option>}
           {fields.map((f) => (
             <option key={f} value={f}>
               {f}
@@ -177,7 +177,7 @@ export function ExtraSeriesPicker({ takenAliases, defaultBagId, onAdd, onCancel 
           ))}
         </select>
         <input
-          aria-label="Name in expressions"
+          aria-label="表达式名称"
           value={alias}
           onChange={(e) => setAliasEdit(e.target.value)}
           onKeyDown={(e) => {
@@ -187,7 +187,7 @@ export function ExtraSeriesPicker({ takenAliases, defaultBagId, onAdd, onCancel 
             }
           }}
           className={`${inputCls} w-36`}
-          title="The name to use for this series in math expressions"
+          title="该曲线在表达式中的名称"
         />
         <button
           type="button"
@@ -195,20 +195,20 @@ export function ExtraSeriesPicker({ takenAliases, defaultBagId, onAdd, onCancel 
           disabled={!canAdd}
           className="px-2 py-1 rounded-md text-xs mono bg-accent-blue/10 border border-accent-blue/40 text-accent-blue hover:bg-accent-blue/15 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         >
-          Add
+          添加
         </button>
         <button
           type="button"
           onClick={onCancel}
           className="px-2 py-1 rounded-md text-xs mono border border-border text-text-muted hover:border-border-hover transition-colors"
         >
-          Cancel
+          取消
         </button>
       </div>
       {aliasError && <p className="text-xs mono text-accent-rose px-1">{aliasError}</p>}
       {ready && sample.error && <p className="text-xs mono text-accent-rose px-1">{sample.error}</p>}
       {topic && !topicInfo && entry && (
-        <p className="text-xs mono text-text-muted px-1">Pick a topic from the list.</p>
+        <p className="text-xs mono text-text-muted px-1">从列表中选择一个主题。</p>
       )}
     </div>
   );

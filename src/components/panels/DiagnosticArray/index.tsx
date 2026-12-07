@@ -200,7 +200,7 @@ export function DiagnosticArray({
     >
       {error && !messages && (
         <PanelErrorState
-          title="Failed to load diagnostics"
+          title="无法加载诊断信息"
           message={error}
           schemaTarget={{ typeName: type, topicName, panelKind: 'diagnostic', bagId }}
         />
@@ -334,9 +334,9 @@ function FilterBar({
           type="text"
           value={search}
           onChange={(e) => onSearch(e.target.value)}
-          placeholder="Filter by component name or hardware id…"
+          placeholder="按组件名称或硬件 ID 过滤..."
           className="w-full px-3 py-1.5 rounded-md bg-surface border border-border text-text-primary placeholder:text-text-muted text-xs mono focus:outline-none focus:border-accent-blue/50 focus:ring-1 focus:ring-accent-blue/20 transition-colors"
-          aria-label="Filter components"
+          aria-label="按组件筛选"
         />
       </div>
       <span className="text-text-muted text-xs mono flex-shrink-0">
@@ -499,7 +499,7 @@ function Swimlane({
         ref={canvasRef}
         style={{ width: size.w, height: drawH, display: 'block', cursor: 'pointer' }}
         onClick={onClick}
-        aria-label="Diagnostic status timeline - click to seek"
+        aria-label="诊断状态时间线 - 点击查找"
       />
     </div>
   );
@@ -521,7 +521,7 @@ function Inspector({
   if (currentMsgIdx < 0 || tracks.length === 0) {
     return (
       <div className="p-4 text-text-muted text-xs mono">
-        No diagnostic data at the current playhead.
+        当前播放头没有诊断数据。
       </div>
     );
   }
@@ -568,7 +568,7 @@ function Inspector({
   if (rows.length === 0) {
     return (
       <div className="p-4 text-text-muted text-xs mono">
-        No components match the current filter at this time.
+        目前没有与当前过滤器匹配的组件。
       </div>
     );
   }

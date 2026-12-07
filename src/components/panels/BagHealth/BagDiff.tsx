@@ -77,7 +77,7 @@ export function BagDiff({ a, b }: Props) {
 
       {differing === 0 && !showSame && (
         <div className="flex-1 flex items-center justify-center text-text-muted text-sm p-6" data-testid="diff-empty">
-          No differences across {diff.counts.same} shared topics.
+          {diff.counts.same} 个共享话题没有差异。
         </div>
       )}
 
@@ -86,10 +86,10 @@ export function BagDiff({ a, b }: Props) {
           <table className="w-full text-xs border-collapse">
             <thead className="sticky top-0 bg-surface/95 z-10">
               <tr className="border-b border-border text-text-muted text-left">
-                <th className="py-2 px-3 font-medium">Topic</th>
+                <th className="py-2 px-3 font-medium">话题</th>
                 <th className="py-2 px-3 font-medium">Difference</th>
                 <th className="py-2 px-3 font-medium">Detail</th>
-                <th className="py-2 px-3 font-medium text-right">Open</th>
+                <th className="py-2 px-3 font-medium text-right">打开</th>
               </tr>
             </thead>
             <tbody>

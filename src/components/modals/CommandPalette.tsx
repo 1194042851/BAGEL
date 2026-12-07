@@ -134,7 +134,7 @@ export function CommandPalette() {
   }, [results]);
 
   return (
-    <ModalShell title="Command palette" subtitle="Search topics, actions, and go-to targets" onClose={() => setModal(null)} width="md">
+    <ModalShell title="命令面板" subtitle="Search topics, actions, and go-to targets" onClose={() => setModal(null)} width="md">
       <div className="flex flex-col gap-2">
         <input
           ref={inputRef}
@@ -145,8 +145,8 @@ export function CommandPalette() {
             setSelected(0);
           }}
           onKeyDown={onKeyDown}
-          placeholder="Type a topic, an action, or a time in seconds"
-          aria-label="Search commands"
+          placeholder="输入主题、操作或时间（以秒为单位）"
+          aria-label="搜索命令"
           aria-controls="palette-results"
           aria-activedescendant={activeId}
           aria-autocomplete="list"
@@ -159,12 +159,12 @@ export function CommandPalette() {
           ref={listRef}
           id="palette-results"
           role="listbox"
-          aria-label="Command results"
+          aria-label="命令结果"
           className="max-h-[46vh] overflow-y-auto flex flex-col"
         >
           {results.length === 0 && (
             <li className="px-3 py-4 text-xs text-text-muted text-center">
-              No matching command
+              没有匹配的命令
             </li>
           )}
 
@@ -203,15 +203,15 @@ export function CommandPalette() {
 
         <div className="flex items-center gap-3 px-1 text-[11px] text-text-muted">
           <span>
-            <kbd className="mono">↑</kbd> <kbd className="mono">↓</kbd> navigate
+            <kbd className="mono">↑</kbd> <kbd className="mono">↓</kbd> 导航
           </span>
           <span>
-            <kbd className="mono">Enter</kbd> run
+            <kbd className="mono">Enter</kbd> 运行
           </span>
           <span>
-            <kbd className="mono">Esc</kbd> close
+            <kbd className="mono">Esc</kbd> 关闭
           </span>
-          {results.length >= MAX_RESULTS && <span className="ml-auto">showing first {MAX_RESULTS}</span>}
+          {results.length >= MAX_RESULTS && <span className="ml-auto">首先显示 {MAX_RESULTS}</span>}
         </div>
       </div>
     </ModalShell>

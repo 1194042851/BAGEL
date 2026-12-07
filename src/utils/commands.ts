@@ -19,7 +19,7 @@ import { panelOptionsFor, KIND_PALETTE_LABEL } from '../utils/panelOptions';
 import { exportLabels } from './labelsExport';
 import { BUNDLED_TOURS, SAMPLE_FILE_NAME, startTourFromUrl } from './tourRunner';
 
-export type CommandGroup = 'Topics' | 'Actions' | 'Go to' | 'Tours';
+export type CommandGroup = '话题' | '操作' | '跳转' | '导览';
 
 export interface Command {
   id: string;
@@ -68,9 +68,9 @@ export function buildCommands(query = ''): Command[] {
       for (const kind of panelOptionsFor(topic)) {
         commands.push({
           id: `topic:${focusBagId ?? ''}:${topic.name}:${kind}`,
-          label: `Open ${topic.name} in ${KIND_PALETTE_LABEL[kind]}`,
+          label: `在${KIND_PALETTE_LABEL[kind]}中打开 ${topic.name}`,
           hint: topic.type,
-          group: 'Topics',
+          group: '话题',
           keywords: [topic.name, topic.type, KIND_PALETTE_LABEL[kind]],
           run: () =>
             useLayoutStore.getState().openPanel({
@@ -94,9 +94,9 @@ export function buildCommands(query = ''): Command[] {
   if (timeTarget !== null) {
     commands.push({
       id: 'goto:time',
-      label: `Go to ${timeTarget}s`,
-      hint: `of ${durationSec.toFixed(1)}s`,
-      group: 'Go to',
+      label: `跳转到 ${timeTarget} 秒`,
+      hint: `共 ${durationSec.toFixed(1)} 秒`,
+      group: '跳转',
       keywords: ['seek', 'time', 'jump'],
       run: () => seekToSeconds(timeTarget),
     });
@@ -106,9 +106,9 @@ export function buildCommands(query = ''): Command[] {
     const seconds = Number(annotation.timeNs - usePlayheadStore.getState().startNs) / 1e9;
     commands.push({
       id: `bookmark:${annotation.id}`,
-      label: `Go to bookmark "${annotation.label}"`,
+      label: `跳转到书签“${annotation.label}”`,
       hint: `${seconds.toFixed(2)}s`,
-      group: 'Go to',
+      group: '跳转',
       keywords: ['bookmark', 'jump', annotation.label],
       run: () => seekToSeconds(seconds),
     });
@@ -116,17 +116,17 @@ export function buildCommands(query = ''): Command[] {
 
   commands.push({
     id: 'goto:start',
-    label: 'Go to bag start',
+    label: '跳转到数据包开头',
     hint: 'Home',
-    group: 'Go to',
+    group: '跳转',
     keywords: ['begin', 'home'],
     run: () => usePlayheadStore.getState().seek(usePlayheadStore.getState().startNs),
   });
   commands.push({
     id: 'goto:end',
-    label: 'Go to bag end',
+    label: '跳转到数据包末尾',
     hint: 'End',
-    group: 'Go to',
+    group: '跳转',
     keywords: ['finish', 'end'],
     run: () => usePlayheadStore.getState().seek(usePlayheadStore.getState().endNs),
   });
@@ -134,60 +134,60 @@ export function buildCommands(query = ''): Command[] {
   commands.push(
     {
       id: 'action:theme',
-      label: 'Toggle light / dark theme',
-      group: 'Actions',
+      label: '切换浅色 / 深色主题',
+      group: '操作',
       keywords: ['appearance', 'dark', 'light'],
       run: () => useThemeStore.getState().toggleTheme(),
     },
     {
       id: 'action:bookmark',
-      label: 'Add bookmark at playhead',
+      label: '在当前播放位置添加书签',
       hint: 'M',
-      group: 'Actions',
+      group: '操作',
       keywords: ['marker', 'annotate'],
       run: () => useAnnotationStore.getState().addAnnotation(usePlayheadStore.getState().timeNs, ''),
     },
     {
       id: 'action:undo-close',
-      label: 'Reopen last closed panel',
+      label: '重新打开上次关闭的面板',
       hint: 'Cmd/Ctrl + Z',
-      group: 'Actions',
+      group: '操作',
       keywords: ['undo', 'restore'],
       run: () => useLayoutStore.getState().reopenLastClosed(),
     },
     {
       id: 'action:bag-edit',
-      label: 'Edit bag (trim, filter topics, export MCAP)',
-      group: 'Actions',
+      label: '编辑数据包（裁剪、筛选话题、导出 MCAP）',
+      group: '操作',
       keywords: ['trim', 'clip', 'export'],
       run: () => useUiStore.getState().setModal('bag-edit'),
     },
     {
       id: 'action:clip-export',
-      label: 'Export a panel as video or PNG zip',
-      group: 'Actions',
+      label: '将面板导出为视频或 PNG 压缩包',
+      group: '操作',
       keywords: ['record', 'video', 'mp4', 'png'],
       run: () => useUiStore.getState().setModal('clip-export'),
     },
     {
       id: 'action:urdf',
-      label: 'Load a robot model (URDF)',
-      group: 'Actions',
+      label: '加载机器人模型（URDF）',
+      group: '操作',
       keywords: ['robot', 'mesh'],
       run: () => useUiStore.getState().setModal('urdf-load'),
     },
     {
       id: 'action:share',
-      label: 'Share this view (link or badge)',
-      hint: 'Dataset badge',
-      group: 'Actions',
+      label: '分享当前视图（链接或徽章）',
+      hint: '数据集徽章',
+      group: '操作',
       keywords: ['link', 'url', 'embed', 'badge'],
       run: () => useUiStore.getState().setModal('share'),
     },
     {
       id: 'action:health',
-      label: 'Open bag health dashboard',
-      group: 'Actions',
+      label: '打开数据包健康面板',
+      group: '操作',
       keywords: ['diagnostics', 'hz', 'jitter', 'gaps'],
       run: () =>
         useLayoutStore.getState().openPanel({
@@ -199,25 +199,25 @@ export function buildCommands(query = ''): Command[] {
     },
     {
       id: 'action:play-pause',
-      label: 'Play / pause',
+      label: '播放 / 暂停',
       hint: 'Space',
-      group: 'Actions',
+      group: '操作',
       keywords: ['playback', 'run'],
       run: () => usePlayheadStore.getState().setPlaying(!usePlayheadStore.getState().playing),
     },
     {
       id: 'action:close-all',
-      label: 'Close every panel',
+      label: '关闭所有面板',
       hint: 'Shift + Esc',
-      group: 'Actions',
+      group: '操作',
       keywords: ['clear', 'reset'],
       run: () => useLayoutStore.getState().closeAllPanels(),
     },
     {
       id: 'action:shortcuts',
-      label: 'Show keyboard shortcuts',
+      label: '显示键盘快捷键',
       hint: '?',
-      group: 'Actions',
+      group: '操作',
       keywords: ['help', 'keys', 'hotkeys'],
       run: () => useUiStore.getState().setModal('shortcuts'),
     },
@@ -228,8 +228,8 @@ export function buildCommands(query = ''): Command[] {
   for (const preset of usePresetStore.getState().presets) {
     commands.push({
       id: `preset:${preset.id}`,
-      label: `Apply layout preset "${preset.name}"`,
-      group: 'Actions',
+      label: `应用布局预设“${preset.name}”`,
+      group: '操作',
       keywords: ['layout', 'preset', preset.name],
       run: () => usePresetStore.getState().applyPreset(preset.id),
     });
@@ -240,8 +240,8 @@ export function buildCommands(query = ''): Command[] {
   // the user wants to leave.
   commands.push({
     id: 'action:open-bag',
-    label: 'Open a different bag',
-    group: 'Actions',
+    label: '打开其他数据包',
+    group: '操作',
     keywords: ['load', 'file', 'browse'],
     run: () => useBagStore.getState().clearAll(),
   });
@@ -250,9 +250,9 @@ export function buildCommands(query = ''): Command[] {
   if (bagState.bags.get(bagState.focusBagId ?? '')?.kind === 'live') {
     commands.push({
       id: 'action:control',
-      label: 'Robot control: drive from the browser',
-      hint: 'off until you enable it',
-      group: 'Actions',
+      label: '机器人控制：从浏览器驾驶',
+      hint: '启用后才生效',
+      group: '操作',
       keywords: ['teleop', 'drive', 'joystick', 'cmd_vel', 'publish', 'twist'],
       run: () => useUiStore.getState().setControlOpen(true),
     });
@@ -261,31 +261,31 @@ export function buildCommands(query = ''): Command[] {
   commands.push(
     {
       id: 'action:labels',
-      label: 'Labels: list, annotate and export',
-      hint: 'bookmarks and ranges',
-      group: 'Actions',
+      label: '标签：列表、标注与导出',
+      hint: '书签与时间区间',
+      group: '操作',
       keywords: ['label', 'annotate', 'bookmark', 'range', 'note', 'training'],
       run: () => useUiStore.getState().setModal('labels'),
     },
     {
       id: 'action:frames',
-      label: 'Export frames as images',
-      hint: 'a zip of PNG or JPEG files with a CSV of times',
-      group: 'Actions',
+      label: '将视频帧导出为图片',
+      hint: 'PNG 或 JPEG 压缩包，附时间 CSV',
+      group: '操作',
       keywords: ['frames', 'images', 'export', 'dataset', 'training', 'png', 'jpeg', 'pcd'],
       run: () => useUiStore.getState().openFrameExport(),
     },
     {
       id: 'action:labels-csv',
-      label: 'Export labels as CSV',
-      group: 'Actions',
+      label: '将标签导出为 CSV',
+      group: '操作',
       keywords: ['label', 'export', 'spreadsheet', 'annotations'],
       run: () => exportLabels('csv'),
     },
     {
       id: 'action:labels-json',
-      label: 'Export labels as JSON',
-      group: 'Actions',
+      label: '将标签导出为 JSON',
+      group: '操作',
       keywords: ['label', 'export', 'annotations'],
       run: () => exportLabels('json'),
     },
@@ -294,9 +294,9 @@ export function buildCommands(query = ''): Command[] {
   if (!bagIsLive) {
     commands.push({
       id: 'action:connect-live',
-      label: 'Connect to a live robot',
+      label: '连接实时机器人',
       hint: 'ws:// or wss://',
-      group: 'Actions',
+      group: '操作',
       keywords: ['websocket', 'live', 'bridge', 'rosbridge'],
       run: () => requestLiveTab(),
     });
@@ -309,9 +309,9 @@ export function buildCommands(query = ''): Command[] {
     for (const tour of BUNDLED_TOURS) {
       commands.push({
         id: `tour:${tour.id}`,
-        label: `Guided tour: ${tour.title}`,
+        label: `引导教程：${tour.title}`,
         hint: tour.description,
-        group: 'Tours',
+        group: '导览',
         keywords: ['tour', 'learn', 'tutorial', 'teach', 'guide', tour.title],
         run: () => void startTourFromUrl(tour.id),
       });

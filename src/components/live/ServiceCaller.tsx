@@ -16,7 +16,7 @@ interface Props {
 export function ServiceCaller({ conn, services }: Props) {
   const [id, setId] = useState<number | null>(services[0]?.id ?? null);
   const service = services.find((s) => s.id === id) ?? services[0] ?? null;
-  if (services.length === 0) return <p className="text-[10px] text-text-tertiary">This server offers no services.</p>;
+  if (services.length === 0) return <p className="text-[10px] text-text-tertiary">该服务器不提供任何服务。</p>;
   if (!service) return null;
   return (
     <div className="space-y-1.5 border-t border-border pt-2" data-testid="service-caller">
@@ -74,7 +74,7 @@ function ServiceForm({ conn, service }: { conn: LiveConnection; service: Foxglov
         onChange={(e) => setText(e.target.value)}
         spellCheck={false}
         rows={Math.min(8, Math.max(2, text.split('\n').length))}
-        aria-label="Service request (JSON)"
+        aria-label="服务请求（JSON）"
         className="w-full bg-bg-primary border border-border rounded-md px-2 py-1 mono text-text-primary"
       />
       <button type="button" onClick={() => void call()} disabled={busy} className="w-full px-3 py-1.5 rounded-md border border-accent-rose/50 text-text-primary hover:bg-accent-rose/10 disabled:opacity-50">

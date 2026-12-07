@@ -186,7 +186,7 @@ export function UrdfLoadModal() {
 
   return (
     <ModalShell
-      title="Load robot model (URDF)"
+      title="加载机器人模型（URDF）"
       subtitle={
         parsed
           ? `${parsed.sourceName} - ${parsed.model.links.size} links, ${parsed.model.joints.size} joints`
@@ -212,7 +212,7 @@ export function UrdfLoadModal() {
             <div className="mt-4 flex flex-col items-center justify-center gap-3 border border-dashed border-border rounded-md p-8 text-center">
               <UrdfIcon />
               <p className="text-text-tertiary text-xs">
-                Drag a <code className="mono text-text-primary">.urdf</code> or <code className="mono text-text-primary">.urdf.xacro</code> file here
+                拖动一个 <code className="mono text-text-primary">.urdf</code> or <code className="mono text-text-primary">.urdf.xacro</code> 在此归档
               </p>
               <div className="flex items-center gap-2">
                 <button
@@ -240,7 +240,7 @@ export function UrdfLoadModal() {
             {mappings.length > 0 && (
               <details className="mt-4 text-xs text-text-tertiary">
                 <summary className="cursor-pointer hover:text-text-secondary select-none">
-                  {mappings.length} package binding{mappings.length === 1 ? '' : 's'} from a previous session
+                  {mappings.length} {mappings.length} 个包路径绑定（来自上次会话）
                 </summary>
                 <ul className="mt-2 space-y-1 mono">
                   {mappings.map((m) => (
@@ -266,7 +266,7 @@ export function UrdfLoadModal() {
         {pendingXacro && (
           <section>
             <SectionHeader
-              title="Package needed to expand this xacro"
+              title="扩展此 xacro 所需的软件包"
               hint={`${pendingXacro.sourceName} includes a file from this package.`}
             />
             <ul className="mt-2 space-y-3">
@@ -286,7 +286,7 @@ export function UrdfLoadModal() {
             <section className="rounded-md border border-accent-emerald/30 bg-accent-emerald/5 px-3 py-2 text-xs text-accent-emerald">
               Parsed <span className="mono">{parsed.model.name}</span> with{' '}
               {parsed.model.links.size} links, {parsed.model.joints.size} joints,{' '}
-              {parsed.model.meshUris.length} mesh references.
+              {parsed.model.meshUris.length} 网格参考。
             </section>
 
             {parsed.warnings.length > 0 && (
@@ -324,14 +324,14 @@ export function UrdfLoadModal() {
 
             {parsed.model.meshUris.length === 0 && (
               <section className="text-xs text-text-tertiary">
-                This URDF has no <code className="mono">package://</code> mesh
+                该 URDF 没有 <code className="mono">package://</code> mesh
                 references, so it renders entirely from URDF primitives -
                 no extra mapping needed.
               </section>
             )}
 
             <section>
-              <SectionHeader title="Anchor link" hint="World-frame anchor for the robot base." />
+              <SectionHeader title="锚链接" hint="World-frame anchor for the robot base." />
               <AnchorLinkPicker
                 model={parsed.model}
                 value={anchorLink}
@@ -347,7 +347,7 @@ export function UrdfLoadModal() {
             onClick={onClear}
             className="px-3 py-1.5 rounded-md text-sm text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors"
           >
-            Pick another
+            选择另一个
           </button>
         )}
         <button
@@ -367,7 +367,7 @@ export function UrdfLoadModal() {
                 : 'Resolve every package binding above first'
             }
           >
-            Load robot
+            装载机器人
           </button>
         )}
       </footer>
@@ -439,9 +439,9 @@ function PackageRow({ packageName }: { packageName: string }) {
           <button
             onClick={() => folderInputRef.current?.click()}
             className="w-full px-2.5 py-1.5 rounded-md text-xs bg-accent-blue/10 text-accent-blue border border-accent-blue/30 hover:bg-accent-blue/20"
-            title="Drop the package's root folder (will recurse into subdirectories)"
+            title="删除包的根文件夹（将递归到子目录）"
           >
-            Drop folder...
+            拖入文件夹…
           </button>
           {/* `webkitdirectory` is non-standard but Chromium/Firefox both
               implement it; users without folder uploads fall back to the

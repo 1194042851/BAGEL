@@ -523,8 +523,8 @@ export function Timeline() {
         // comes from the global shortcuts, which act on the playhead
         // regardless of focus.
         tabIndex={0}
-        title="Click or drag to seek. Scroll or pinch to zoom, shift+scroll to pan. Double-click to add a bookmark. Shift+drag to label a range."
-        aria-label="Playhead - drag or use arrow keys to scrub"
+        title="单击或拖动进行搜索。滚动或捏合可缩放，Shift+滚动可平移。双击添加书签。按住 Shift 键并拖动以标记范围。"
+        aria-label="播放头 - 拖动或使用箭头键进行擦除"
         aria-valuemin={0}
         aria-valuemax={Math.round(duration * 1000) / 1000}
         aria-valuenow={Math.round(elapsed * 1000) / 1000}
@@ -583,7 +583,7 @@ export function Timeline() {
         {pendingRangeStartNs !== null && endNs > startNs && onBar(gOf(pendingRangeStartNs)) !== null && (
           <div
             data-testid="range-pending"
-            title="Range start set. Press ] at the end."
+            title="范围起始设定。最后按]。"
             className="absolute top-1 bottom-1 w-0 border-l-2 border-dashed border-accent-amber pointer-events-none"
             style={{ left: `${onBar(gOf(pendingRangeStartNs))! * 100}%` }}
           />
@@ -659,7 +659,7 @@ export function Timeline() {
               onPointerDown={(e) => e.stopPropagation()}
               onDoubleClick={(e) => e.stopPropagation()}
               className="pointer-events-auto w-32 bg-bg-primary border border-accent-amber/60 rounded-md px-2 py-1 text-xs text-text-primary focus:outline-none focus:border-accent-amber shadow-lg"
-              placeholder="Bookmark name"
+              placeholder="书签名称"
               maxLength={60}
             />
           </div>
@@ -675,22 +675,22 @@ export function Timeline() {
               setFollowLive(true);
             }}
             className="absolute -top-7 right-0 flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs border border-accent-emerald/40 bg-bg-primary/90 backdrop-blur text-accent-emerald hover:bg-accent-emerald/15 transition-colors shadow-panel z-20"
-            title="Jump back to the live edge and resume following"
+            title="跳回到直播边缘并继续关注"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald animate-pulse flex-shrink-0" />
-            Back to live
+            回到生活
           </button>
         )}
       </div>
 
       {!isLive && (
-        <div className="flex items-center gap-1" role="group" aria-label="Timeline zoom">
+        <div className="flex items-center gap-1" role="group" aria-label="时间轴缩放">
           <button
             onClick={() => zoomBy(0.5)}
             disabled={view.hi - view.lo <= minSpan * 1.0001}
             className={ZOOM_BTN}
-            title="Zoom the timeline in (+, or scroll over the bar)"
-            aria-label="Zoom timeline in"
+            title="放大时间线（+，或滚动条）"
+            aria-label="放大时间线"
             id="timeline-zoom-in"
           >
             <ZoomIcon plus />
@@ -699,8 +699,8 @@ export function Timeline() {
             onClick={() => zoomBy(2)}
             disabled={!zoomed}
             className={ZOOM_BTN}
-            title="Zoom the timeline out (-)"
-            aria-label="Zoom timeline out"
+            title="缩小时间线 (-)"
+            aria-label="缩小时间线"
             id="timeline-zoom-out"
           >
             <ZoomIcon />
@@ -712,7 +712,7 @@ export function Timeline() {
       <button
         onClick={addBookmarkHere}
         className="w-8 h-8 rounded-md flex items-center justify-center border border-border text-text-secondary hover:border-accent-amber/40 hover:text-accent-amber transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-amber/60"
-        title="Add bookmark at playhead (M)"
+        title="在播放头 (M) 处添加书签"
         aria-label="Add timeline bookmark"
         id="timeline-bookmark-btn"
       >
@@ -723,7 +723,7 @@ export function Timeline() {
       <button
         onClick={() => useUiStore.getState().setModal('labels')}
         className="relative w-8 h-8 rounded-md flex items-center justify-center border border-border text-text-secondary hover:border-accent-amber/40 hover:text-accent-amber transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-amber/60"
-        title="Labels: list, annotate and export bookmarks and ranges"
+        title="标签：列出、注释和导出书签和范围"
         aria-label={`Open labels (${annotations.length})`}
         id="timeline-labels-btn"
       >
@@ -980,7 +980,7 @@ function LaneRow({
         ref={trackRef}
         onClick={handleClick}
         className="relative flex-1 h-4 rounded bg-surface overflow-hidden cursor-pointer"
-        title="Click to seek"
+        title="点击跳转"
       >
         {density && <DensityStrip density={density} className="absolute inset-0 w-full h-full" />}
         {fraction >= 0 && fraction <= 1 && (
@@ -1182,7 +1182,7 @@ function ZoomNavigator({
         onPointerMove={onPointerMove}
         onPointerUp={end}
         onPointerCancel={end}
-        title="Drag the box to pan, drag its edges to zoom, click elsewhere to jump"
+        title="拖动框进行平移，拖动其边缘进行缩放，单击其他位置进行跳转"
       >
         {density && <DensityStrip density={density} className="absolute inset-0 w-full h-full opacity-70 pointer-events-none" />}
         {/* Dim what is off screen, outline what is on it. */}
@@ -1198,10 +1198,10 @@ function ZoomNavigator({
       <button
         onClick={onFit}
         className="px-2 h-6 rounded-md border border-border text-[11px] text-text-secondary hover:border-accent-blue/40 hover:text-accent-blue transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60"
-        title="Show the whole recording (0)"
+        title="显示整个数据包 (0)"
         id="timeline-zoom-fit"
       >
-        Fit
+        适应视图
       </button>
     </div>
   );
@@ -1231,7 +1231,7 @@ function SpeedSelect({ value, onChange }: { value: number; onChange: (v: number)
   return (
     <div className="flex items-center gap-1 text-xs">
       <label htmlFor="playback-speed" className="text-text-muted mono">
-        speed
+        速度
       </label>
       <select
         id="playback-speed"

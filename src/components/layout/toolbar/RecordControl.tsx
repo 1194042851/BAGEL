@@ -57,7 +57,7 @@ export function RecordButton({ bagId, liveConn, status }: RecordButtonProps) {
       <button
         disabled
         className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs border border-border text-text-muted cursor-not-allowed"
-        aria-label="Saving recording"
+        aria-label="正在保存录制"
       >
         <span className="w-2 h-2 rounded-full bg-accent-rose animate-pulse flex-shrink-0" />
         <span className="hidden xl:inline">Saving…</span>
@@ -76,7 +76,7 @@ export function RecordButton({ bagId, liveConn, status }: RecordButtonProps) {
             : 'border-accent-rose/40 bg-accent-rose/10 text-accent-rose hover:bg-accent-rose/15'
         }`}
         title={`Recording - ${formatNumber(recordingStats.messageCount)} messages, ${formatFileSize(recordingStats.byteCount)}${nearFull ? ' (approaching 500 MB limit)' : ''}. Click to stop and download.`}
-        aria-label="Stop recording and download MCAP"
+        aria-label="停止录制并下载 MCAP"
       >
         <span className={`w-2 h-2 rounded-full animate-pulse flex-shrink-0 ${nearFull ? 'bg-accent-amber' : 'bg-accent-rose'}`} />
         <span className="tabular-nums hidden xl:inline">
@@ -105,7 +105,7 @@ export function RecordButton({ bagId, liveConn, status }: RecordButtonProps) {
             }`}
             disabled={status !== 'connected'}
             title={filterCount !== null ? `Recording ${filterCount} of ${allTopics.length} topics. Click to change.` : 'Filter topics to record'}
-            aria-label="Filter topics to record"
+            aria-label="筛选要录制的话题"
             aria-expanded={showPicker}
             aria-haspopup="listbox"
           >
@@ -147,7 +147,7 @@ export function RecordButton({ bagId, liveConn, status }: RecordButtonProps) {
               : 'Record live data to MCAP - capture all incoming messages and download when stopped'
             : 'Connect to a live robot first to enable recording'
         }
-        aria-label="Record live data"
+        aria-label="记录实时数据"
       >
         <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="8" />
@@ -191,7 +191,7 @@ function TopicFilterPicker({
   return (
     <div
       role="listbox"
-      aria-label="Topics to record"
+      aria-label="要录制的话题"
       aria-multiselectable="true"
       className="absolute right-0 top-full mt-1 z-40 w-64 rounded-lg border border-border bg-bg-secondary shadow-panel text-xs"
     >
@@ -204,7 +204,7 @@ function TopicFilterPicker({
           className="accent-accent-blue"
         />
         <label htmlFor="record-all-topics" className="text-text-primary font-medium cursor-pointer select-none">
-          All topics {allSelected ? '' : `(${effectiveSet.size}/${topics.length} selected)`}
+          全部话题 {allSelected ? '' : `(${effectiveSet.size}/${topics.length} selected)`}
         </label>
       </div>
       <div className="max-h-52 overflow-y-auto py-1">

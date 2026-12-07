@@ -293,7 +293,7 @@ export function Log({ panelId, topicName, type, bagId }: LogPanelProps) {
             onScroll={onScroll}
             className="flex-1 min-h-0 overflow-y-auto bg-bg-secondary/40"
             role="list"
-            aria-label="Log entries"
+            aria-label="日志条目"
           >
             <div
               style={{
@@ -321,7 +321,7 @@ export function Log({ panelId, topicName, type, bagId }: LogPanelProps) {
               })}
               {filteredLogs.length === 0 && (
                 <div className="absolute inset-0 flex items-center justify-center text-text-muted text-xs mono">
-                  No log entries match the current filter.
+                  没有日志条目匹配当前筛选。
                 </div>
               )}
             </div>
@@ -420,15 +420,15 @@ function FilterBar({
         onChange={(e) => onNodeFilter(e.target.value)}
         placeholder={`Node filter (${uniqueNodeCount}+ nodes)`}
         className="w-[180px] px-3 py-1.5 rounded-md bg-surface border border-border text-text-primary placeholder:text-text-muted text-xs mono focus:outline-none focus:border-accent-blue/50 focus:ring-1 focus:ring-accent-blue/20 transition-colors"
-        aria-label="Filter logs by node name"
+        aria-label="按节点名筛选日志"
       />
       <input
         type="text"
         value={search}
         onChange={(e) => onSearch(e.target.value)}
-        placeholder="Search message text…"
+        placeholder="搜索消息文本…"
         className="flex-1 min-w-[140px] px-3 py-1.5 rounded-md bg-surface border border-border text-text-primary placeholder:text-text-muted text-xs mono focus:outline-none focus:border-accent-blue/50 focus:ring-1 focus:ring-accent-blue/20 transition-colors"
-        aria-label="Search log messages"
+        aria-label="搜索日志"
       />
       <button
         onClick={onToggleAutoFollow}

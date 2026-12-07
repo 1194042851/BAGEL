@@ -498,10 +498,10 @@ export function ImageViewer({ panelId, topicName, type, bagId }: ImageViewerProp
           value={detectionTopic}
           onChange={(e) => updateSettings(panelId, { detectionTopic: e.target.value })}
           aria-label="Detection boxes topic"
-          title="Draw 2D detection boxes (vision_msgs/Detection2DArray) on this image"
+          title="在此图像上绘制 2D 检测框 (vision_msgs/Detection2DArray)"
           className="text-[10px] mono px-1 py-0.5 rounded border border-border bg-bg-secondary text-text-secondary max-w-[140px]"
         >
-          <option value="">boxes: off</option>
+          <option value="">盒子：关闭</option>
           {detectionCandidates.map((t) => (
             <option key={t} value={t}>
               {t}
@@ -514,10 +514,10 @@ export function ImageViewer({ panelId, topicName, type, bagId }: ImageViewerProp
           value={annotationsTopic}
           onChange={(e) => updateSettings(panelId, { annotationsTopic: e.target.value })}
           aria-label="Annotations topic"
-          title="Draw circles, lines and text (foxglove.ImageAnnotations) on this image"
+          title="在此图像上绘制圆圈、线条和文本 (foxglove.ImageAnnotations)"
           className="text-[10px] mono px-1 py-0.5 rounded border border-border bg-bg-secondary text-text-secondary max-w-[140px]"
         >
-          <option value="">annotations: off</option>
+          <option value="">注释：关闭</option>
           {annotationCandidates.map((t) => (
             <option key={t} value={t}>
               {t}
@@ -529,11 +529,11 @@ export function ImageViewer({ panelId, topicName, type, bagId }: ImageViewerProp
         <select
           value={cloudTopic}
           onChange={(e) => updateSettings(panelId, { cloudTopic: e.target.value })}
-          aria-label="Project point cloud topic"
-          title="Project a LiDAR point cloud onto this image to check the camera-LiDAR calibration"
+          aria-label="投影点云话题"
+          title="将 LiDAR 点云投影到该图像上以检查相机 LiDAR 校准"
           className="text-[10px] mono px-1 py-0.5 rounded border border-border bg-bg-secondary text-text-secondary max-w-[140px]"
         >
-          <option value="">lidar: off</option>
+          <option value="">激光雷达：关闭</option>
           {cloudCandidates.map((t) => (
             <option key={t} value={t}>
               {t}
@@ -631,7 +631,7 @@ export function ImageViewer({ panelId, topicName, type, bagId }: ImageViewerProp
             {loading && (
               <div
                 className="absolute top-2 right-2 w-4 h-4 text-accent-blue animate-spin-slow"
-                title="Loading newer frame…"
+                title="正在加载更新的帧…"
               >
                 <svg fill="none" viewBox="0 0 24 24">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
@@ -656,9 +656,9 @@ export function ImageViewer({ panelId, topicName, type, bagId }: ImageViewerProp
                 type="button"
                 onClick={() => updateSettings(panelId, { cameraInfoOverlay: true })}
                 className="text-accent-blue hover:underline decoration-dotted"
-                title="Choose which CameraInfo goes with this image (needed for undistort and LiDAR projection)"
+                title="选择与该图像搭配的 CameraInfo（不扭曲和 LiDAR 投影所需）"
               >
-                Choose one
+                选择一个
               </button>
             </div>
           )}
@@ -708,7 +708,7 @@ export function ImageViewer({ panelId, topicName, type, bagId }: ImageViewerProp
                 </span>
               )}
               {rectifyCamera && (
-                <span className="text-accent-violet" title="Distortion model used to undistort this frame">
+                <span className="text-accent-violet" title="用于消除该帧畸变的畸变模型">
                   {lensModel(rectifyCamera.distortionModel)}
                 </span>
               )}
@@ -819,7 +819,7 @@ function DepthControls({ info, colormap, minOverride, maxOverride, onChange }: D
           onClick={() => onChange({ depthMin: null, depthMax: null })}
           className="text-[10px] px-1.5 py-0.5 rounded border border-border text-text-tertiary hover:text-text-secondary hover:border-border-hover transition-colors"
         >
-          auto range
+          自动量程
         </button>
       )}
     </div>
@@ -1056,9 +1056,9 @@ function CameraInfoBadge({ camera, calibrationLikelyUnfilled }: CameraInfoBadgeP
       {calibrationLikelyUnfilled && (
         <div
           className="bg-accent-amber/15 border border-accent-amber/40 text-accent-amber rounded-md px-2 py-1 text-[10px] mono"
-          title="Every coefficient in D[0..4] is zero. This is almost always a calibration template that was never run."
+          title="D[0..4] 中的每个系数均为零。这几乎总是一个从未运行过的校准模板。"
         >
-          calibration likely unfilled
+          校准可能未完成
         </div>
       )}
     </div>
@@ -1109,7 +1109,7 @@ function CameraInfoPairBar({
           type="button"
           onClick={() => onChange('')}
           className="text-text-tertiary hover:text-accent-blue underline decoration-dotted"
-          title="Revert to the auto-detected pair"
+          title="恢复到自动检测到的对"
         >
           clear
         </button>
@@ -1149,7 +1149,7 @@ function CameraInfoHeaderToggle({
           : 'Show the CameraInfo overlay (principal point + focal length)'
       }
     >
-      CameraInfo
+      相机参数
     </button>
   );
 }

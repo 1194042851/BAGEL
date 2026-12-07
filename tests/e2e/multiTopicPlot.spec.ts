@@ -52,12 +52,12 @@ test('add a series from another topic, use it in an expression, then remove it',
   await row.getByRole('button', { name: /Open time-series plot/ }).click();
   await expect(page.getByRole('button', { name: 'data', exact: true })).toBeVisible({ timeout: 30_000 });
 
-  await page.getByRole('button', { name: '+ series' }).click();
+  await page.getByRole('button', { name: '+ 曲线' }).click();
   await page.getByLabel('Topic', { exact: true }).fill('/slow');
   await expect(page.getByLabel('Field', { exact: true })).toHaveValue('data', { timeout: 15_000 });
   // The default name is derived from the topic, so it cannot collide with the primary `data`.
   await expect(page.getByLabel('Name in expressions')).toHaveValue('slow_data');
-  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  await page.getByRole('button', { name: '添加', exact: true }).click();
 
   await expect(page.getByRole('button', { name: 'slow_data', exact: true })).toBeVisible();
   // The chart's accessible summary lists a row for the new series with real numbers.
@@ -68,7 +68,7 @@ test('add a series from another topic, use it in an expression, then remove it',
   // A cross-topic expression: fast minus the held slow value.
   await page.getByRole('button', { name: /f\(x\)/ }).click();
   await page.getByPlaceholder(/sqrt/).fill('slow_data - data');
-  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  await page.getByRole('button', { name: '添加', exact: true }).click();
   const exprRow = page.locator('table.sr-only tr', { hasText: 'slow_data - data' });
   await expect(exprRow).toBeVisible();
   // slow steps 100..109 once a second while fast ramps 0..9.9, so with slow held between its
@@ -94,7 +94,7 @@ test('Escape closes the picker without closing the panel', async ({ page }) => {
   await expect(row).toBeVisible({ timeout: 60_000 });
   await row.hover();
   await row.getByRole('button', { name: /Open time-series plot/ }).click();
-  await page.getByRole('button', { name: '+ series' }).click();
+  await page.getByRole('button', { name: '+ 曲线' }).click();
   await page.getByLabel('Topic', { exact: true }).press('Escape');
   await expect(page.getByLabel('Topic', { exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'data', exact: true })).toBeVisible();

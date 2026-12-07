@@ -54,7 +54,7 @@ test('roll/pitch/yaw button adds three series and yaw tracks the quaternion', as
   await row.hover();
   await row.getByRole('button', { name: /Open time-series plot/ }).click();
 
-  const button = page.getByRole('button', { name: /roll\/pitch\/yaw/ });
+  const button = page.getByRole('button', { name: /横滚\/俯仰\/偏航/ });
   await expect(button).toBeVisible({ timeout: 30_000 });
   await button.click();
   // Offered once: after adding, the button goes away.

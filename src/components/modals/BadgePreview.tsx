@@ -18,11 +18,11 @@ export function BadgePreview({ href }: { href: string }) {
       target="_blank"
       rel="noreferrer"
       className="inline-block rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60"
-      title="Opens this view in BAGEL"
+      title="在 BAGEL 中打开此视图"
     >
       <img
         src={`${import.meta.env.BASE_URL ?? '/'}badge.svg`}
-        alt="Open in BAGEL"
+        alt="在 BAGEL 中打开"
         height={20}
         className="block"
       />

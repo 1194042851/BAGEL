@@ -74,12 +74,10 @@ export function LandingPage() {
             transition={{ staggerChildren: 0.07, delayChildren: 0.05 }}
           >
             <motion.h1 variants={entrance} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>
-              See the whole robot.<br />One timeline.
+              看清整个机器人。<br />统一时间轴。
             </motion.h1>
             <motion.p className="landing-lede" variants={entrance} transition={{ duration: 0.6 }}>
-              Open ROS 1 and ROS 2 recordings, point clouds and splat scenes right in your browser.
-              Cameras, LiDAR, transforms and plots stay in step as you scrub, and the data never
-              leaves this machine.
+              在浏览器中直接打开 ROS 1 / ROS 2 数据包、点云和高斯泼溅场景。拖动时间轴时，相机、激光雷达、坐标变换和曲线保持同步，数据不会离开本机。
             </motion.p>
 
             <motion.div className="launcher" variants={entrance} transition={{ duration: 0.6 }}>
@@ -93,7 +91,7 @@ export function LandingPage() {
 
             <motion.div className="landing-actions" variants={entrance} transition={{ duration: 0.6 }}>
               <SampleBagButton onLoad={handleFile} disabled={isLoading} />
-              <span className="landing-actions__hint">A 30 second robot run, nothing to download</span>
+              <span className="landing-actions__hint">30 秒机器人数据，无需下载</span>
             </motion.div>
             <motion.div variants={entrance} transition={{ duration: 0.6 }}>
               <RecentFiles onFile={handleFile} onUrl={handleUrl} disabled={isLoading} />
@@ -104,15 +102,15 @@ export function LandingPage() {
             <div className="landing-visual__glow" aria-hidden="true" />
             <WorkspacePreview />
             <ul className="landing-facts">
-              <li><FactIcon kind="cpu" />Parsed in web workers</li>
-              <li><FactIcon kind="stream" />Large files stream over HTTP</li>
-              <li><FactIcon kind="shield" />Nothing is uploaded</li>
+              <li><FactIcon kind="cpu" />在 Web Worker 中解析</li>
+              <li><FactIcon kind="stream" />大文件通过 HTTP 流式读取</li>
+              <li><FactIcon kind="shield" />不会上传数据</li>
             </ul>
           </div>
         </main>
 
         <footer className="landing-footer">
-          <span>Free and open source under the MIT license.</span>
+          <span>基于 MIT 许可证的免费开源软件。</span>
           <a href="https://github.com/Hussain004/BAGEL" target="_blank" rel="noreferrer">github.com/Hussain004/BAGEL</a>
         </footer>
       </div>
@@ -126,22 +124,22 @@ function LandingHeader() {
   return (
     <motion.header className="landing-header" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
       <BrandLockup compact />
-      <nav className="landing-header__actions" aria-label="Utility navigation">
-        {install && <button type="button" onClick={() => void install()}>Install app</button>}
-        <button type="button" onClick={() => useUiStore.getState().setModal('shortcuts')}>Shortcuts</button>
-        <button type="button" onClick={() => useUiStore.getState().setModal('about')}>About</button>
+      <nav className="landing-header__actions" aria-label="实用导航">
+        {install && <button type="button" onClick={() => void install()}>安装应用程序</button>}
+        <button type="button" onClick={() => useUiStore.getState().setModal('shortcuts')}>快捷键</button>
+        <button type="button" onClick={() => useUiStore.getState().setModal('about')}>关于</button>
         <a href="https://github.com/Hussain004/BAGEL" target="_blank" rel="noreferrer">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg>
-          Star on GitHub
+          在 GitHub 上加星
         </a>
         <a
           className="landing-header__support"
           href="https://donatr.ee/hussain/"
           target="_blank"
           rel="noreferrer"
-          aria-label="Support BAGEL on donatr.ee"
+          aria-label="在 donatr.ee 上支持 BAGEL"
         >
-          Support BAGEL
+          支持 BAGEL
         </a>
       </nav>
     </motion.header>
@@ -173,14 +171,14 @@ function SourceDock({ onUrl, onLive, disabled }: { onUrl: (url: string) => void;
 
   return (
     <div className="source-dock">
-      <div className="source-dock__modes" role="tablist" aria-label="Alternate data sources">
-        <button type="button" role="tab" aria-selected={mode === 'url'} onClick={() => { setMode('url'); setValue(''); }}>Remote URL</button>
-        <button type="button" role="tab" aria-selected={mode === 'live'} onClick={() => { setMode('live'); setValue(''); }}>Live robot</button>
+      <div className="source-dock__modes" role="tablist" aria-label="替代数据源">
+        <button type="button" role="tab" aria-selected={mode === 'url'} onClick={() => { setMode('url'); setValue(''); }}>远程 URL</button>
+        <button type="button" role="tab" aria-selected={mode === 'live'} onClick={() => { setMode('live'); setValue(''); }}>实时机器人</button>
       </div>
       <form onSubmit={submit}>
         <input value={value} onChange={(event) => setValue(event.target.value)} onBlur={() => setValue((current) => current.trim())} placeholder={mode === 'url' ? 'https://data.example/run.mcap' : 'ws://robot.local:8765'} spellCheck={false} autoComplete="off" disabled={disabled} aria-label={mode === 'url' ? 'Remote bag URL' : 'Live robot WebSocket URL'} />
         <button type="submit" disabled={disabled || !valid}>
-          {mode === 'live' && isConnecting ? 'Connecting' : mode === 'url' ? 'Open' : 'Connect'}
+          {mode === 'live' && isConnecting ? '正在连接' : mode === 'url' ? '打开' : '连接'}
         </button>
       </form>
     </div>
@@ -206,7 +204,7 @@ function ErrorCard({ error, onDismiss, onChooseFile }: { error: NonNullable<Retu
           <button type="button" onClick={onDismiss}>{error.action.label}</button>
         )}
         <CopyErrorButton text={error.raw} />
-        <button type="button" onClick={onDismiss} aria-label="Dismiss error">Dismiss</button>
+        <button type="button" onClick={onDismiss} aria-label="关闭错误">关闭</button>
       </div>
     </motion.div>
   );
@@ -234,9 +232,9 @@ function SampleBagButton({ onLoad, disabled }: { onLoad: (file: File) => void | 
     <span className="sample-action">
       <button type="button" onClick={load} disabled={fetching || disabled}>
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.7 2.9v10.2L13 8 4.7 2.9Z" /></svg>
-        {fetching ? 'Loading sample' : 'Explore sample data'}
+        {fetching ? '正在加载示例' : '查看示例数据'}
       </button>
-      {sampleError && <small role="alert">Sample failed: {sampleError}</small>}
+      {sampleError && <small role="alert">示例失败：{sampleError}</small>}
     </span>
   );
 }
@@ -244,7 +242,7 @@ function SampleBagButton({ onLoad, disabled }: { onLoad: (file: File) => void | 
 function NarrowViewportNotice() {
   const [dismissed, setDismissed] = useState(false);
   if (dismissed) return null;
-  return <div className="narrow-notice" role="note"><span>Small screen: BAGEL shows one panel at a time here. It is roomier on a tablet or desktop.</span><button type="button" onClick={() => setDismissed(true)}>Dismiss</button></div>;
+  return <div className="narrow-notice" role="note"><span>小屏幕：BAGEL 此处一次显示一个面板。它在平板电脑或台式机上更宽敞。</span><button type="button" onClick={() => setDismissed(true)}>关闭</button></div>;
 }
 
 function applyCuratedSampleLayout(): void {

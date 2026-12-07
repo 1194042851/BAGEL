@@ -258,7 +258,7 @@ export function StateTransitions({ panelId, topicName, type, bagId }: Props) {
       bagId={bagId}
     >
       {loading && !messages && <PanelLoadingState message={`Decoded ${progress.toLocaleString()} messages…`} />}
-      {error && <PanelErrorState title="Failed to load messages" message={error} schemaTarget={{ typeName: type, topicName, panelKind: 'state', bagId }} />}
+      {error && <PanelErrorState title="无法加载消息" message={error} schemaTarget={{ typeName: type, topicName, panelKind: 'state', bagId }} />}
       {!loading && !error && (!messages || messages.length === 0) && (
         <PanelEmptyState message="No messages on this topic." />
       )}
@@ -315,7 +315,7 @@ export function StateTransitions({ panelId, topicName, type, bagId }: Props) {
                     <span style={{ color: stateColor(hoveredSeg.value) }}>{stateLabel(hoveredSeg.value)}</span>
                     <span className="text-text-muted">
                       {' '}
-                      {hoveredSeg.start.toFixed(2)}s to {hoveredSeg.end.toFixed(2)}s ({(hoveredSeg.end - hoveredSeg.start).toFixed(2)}s,{' '}
+                      {hoveredSeg.start.toFixed(2)}到 {hoveredSeg.end.toFixed(2)}s ({(hoveredSeg.end - hoveredSeg.start).toFixed(2)}s,{' '}
                       {hoveredSeg.count} msg{hoveredSeg.count === 1 ? '' : 's'})
                     </span>
                   </div>
@@ -325,9 +325,9 @@ export function StateTransitions({ panelId, topicName, type, bagId }: Props) {
           </div>
 
           <table className="sr-only">
-            <caption>State summary for {topicName}</caption>
+            <caption>状态摘要 {topicName}</caption>
             <thead>
-              <tr><th>Field</th><th>Changes</th><th>Current</th></tr>
+              <tr><th>字段</th><th>Changes</th><th>Current</th></tr>
             </thead>
             <tbody>
               {lanes.map((l, i) => (
@@ -342,12 +342,12 @@ export function StateTransitions({ panelId, topicName, type, bagId }: Props) {
 
           <div className="panel-footer gap-3 px-4 py-1.5 border-t border-border text-text-muted text-xs mono flex items-center justify-between flex-shrink-0">
             <span>
-              {messages.length.toLocaleString()} msgs
+              {messages.length.toLocaleString()} 消息
               {bag && bag.topics.find((t) => t.name === topicName)!.messageCount > messages.length && (
                 <span className="text-accent-amber ml-2">(first {MESSAGE_LIMIT.toLocaleString()})</span>
               )}
             </span>
-            <span>{totalChanges.toLocaleString()} state change{totalChanges === 1 ? '' : 's'}</span>
+            <span>{totalChanges.toLocaleString()} 状态改变{totalChanges === 1 ? '' : 's'}</span>
           </div>
         </div>
       )}

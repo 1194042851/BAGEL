@@ -82,7 +82,7 @@ export function BagChip({
         {isSimTime && (
           <span
             className="badge badge-violet flex-shrink-0"
-            title="Sim time active - timestamps from /clock topic"
+            title="Sim 时间活动 - 来自 /clock 主题的时间戳"
           >
             SIM
           </span>
@@ -102,7 +102,7 @@ export function BagChip({
       {(hover || focused) && (
         <button
           onClick={onRemove}
-          title="Remove this bag"
+          title="移除此数据包"
           aria-label={`Remove ${name}`}
           className="w-4 h-4 rounded-full flex items-center justify-center text-text-tertiary hover:text-accent-rose hover:bg-accent-rose/10 transition-colors flex-shrink-0"
         >

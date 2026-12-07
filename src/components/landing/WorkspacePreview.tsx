@@ -61,7 +61,7 @@ export function WorkspacePreview() {
       initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ delay: 0.25, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-      aria-label="BAGEL workspace preview"
+      aria-label="BAGEL 工作区预览"
     >
       <div className="workspace-preview__bar">
         <span className="workspace-preview__lights" aria-hidden="true"><i /><i /><i /></span>
@@ -71,7 +71,7 @@ export function WorkspacePreview() {
 
       <div className="workspace-preview__body">
         <aside className="topic-rail" aria-label="Preview topics">
-          <div className="topic-rail__label">Topics <span>64</span></div>
+          <div className="topic-rail__label">话题 <span>64</span></div>
           {TOPICS.map((topic, index) => (
             <motion.div
               key={topic.name}
@@ -91,7 +91,7 @@ export function WorkspacePreview() {
           <div className="viewport-card">
             <div className="panel-chrome">
               <span>3D</span>
-              <span className="panel-chrome__meta"><i /> map frame</span>
+              <span className="panel-chrome__meta"><i /> 地图框</span>
             </div>
             <div className="viewport-card__scene">
               <div className="viewport-card__grid" />
@@ -107,8 +107,8 @@ export function WorkspacePreview() {
             <div className="panel-chrome">
               <span>Plot</span>
               <span className="plot-card__legend">
-                <span><i style={{ background: SPEED_COLOR }} />speed</span>
-                <span><i style={{ background: YAW_COLOR }} />yaw rate</span>
+                <span><i style={{ background: SPEED_COLOR }} />速度</span>
+                <span><i style={{ background: YAW_COLOR }} />偏航率</span>
               </span>
             </div>
             <div className="plot-card__body">
@@ -123,7 +123,7 @@ export function WorkspacePreview() {
         </div>
       </div>
 
-      <div className="preview-timeline" aria-label="Playback timeline preview">
+      <div className="preview-timeline" aria-label="回放时间线预览">
         <span className="preview-play" aria-hidden="true">
           <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.7 2.9v10.2L13 8 4.7 2.9Z" /></svg>
         </span>

@@ -31,8 +31,8 @@ export function CopyLinkButton() {
           ? 'border-accent-emerald/40 bg-accent-emerald/10 text-accent-emerald'
           : 'border-border text-text-secondary hover:text-text-primary hover:bg-surface-hover hover:border-accent-blue/40'
       }`}
-      title="Copy a link that restores this layout and playhead. Local bag files must be opened again by the recipient; URL-loaded bags restore automatically."
-      aria-label="Copy link to this layout"
+      title="复制恢复此布局和播放头的链接。本地包文件必须由接收者再次打开； URL 加载的包会自动恢复。"
+      aria-label="复制此布局链接"
     >
       <LinkIcon />
       <span className="hidden xl:inline" aria-live="polite">
@@ -53,11 +53,11 @@ export function ShareButton() {
     <button
       onClick={() => setModal('share')}
       className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs border border-border text-text-secondary hover:text-text-primary hover:bg-surface-hover hover:border-accent-blue/40 transition-colors"
-      title="Build a shareable link or an Open in BAGEL badge for a dataset README"
-      aria-label="Share this view"
+      title="为数据集 README 构建可共享链接或 Open in BAGEL 徽章"
+      aria-label="分享此视图"
     >
       <ShareIcon />
-      <span className="hidden xl:inline">Share</span>
+      <span className="hidden xl:inline">分享</span>
     </button>
   );
 }

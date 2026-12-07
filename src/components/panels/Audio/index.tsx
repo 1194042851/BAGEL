@@ -159,16 +159,16 @@ export function AudioPanel({ panelId, topicName, type, bagId }: Props) {
               onClick={() => setSoundOn((v) => !v)}
               aria-pressed={soundOn}
               className={`px-2.5 py-1 rounded-md border transition-colors ${soundOn ? 'border-accent-blue/40 bg-accent-blue/10 text-accent-blue' : 'border-border hover:text-text-primary'}`}
-              title="Play the sound along with the bag's playback"
+              title="随包的播放一起播放声音"
             >
               {soundOn ? 'Sound on' : 'Sound off'}
             </button>
-            <span className="mono" aria-label="Audio format">
+            <span className="mono" aria-label="音频格式">
               {track.rate.toLocaleString()} Hz, {track.channels.length === 1 ? 'mono' : `${track.channels.length} ch`}, {seconds.toFixed(1)} s
             </span>
             {decoded.note && <span className="text-accent-amber">{decoded.note}</span>}
           </div>
-          <div className="relative flex-1 min-h-[60px] cursor-pointer rounded border border-border bg-bg-primary/40" onClick={onSeek} aria-label="Waveform, click to seek">
+          <div className="relative flex-1 min-h-[60px] cursor-pointer rounded border border-border bg-bg-primary/40" onClick={onSeek} aria-label="波形图，点击跳转">
             <canvas ref={canvasRef} width={BUCKETS} height={200} className="absolute inset-0 w-full h-full" />
             <div className="absolute top-0 bottom-0 w-px bg-accent-amber pointer-events-none" style={{ left: `${frac(playheadNs) * 100}%` }} />
           </div>

@@ -74,8 +74,8 @@ describe('topicCategoryOf', () => {
 
 describe('categoryLabel', () => {
   it('returns the chip label for a known id', () => {
-    expect(categoryLabel('images')).toBe('Images');
-    expect(categoryLabel('other')).toBe('Other');
+    expect(categoryLabel('images')).toBe('图像');
+    expect(categoryLabel('other')).toBe('其他');
   });
 
   it('returns the id itself for an unknown one (future-proofing)', () => {
@@ -95,10 +95,10 @@ describe('countByCategory', () => {
     ];
     const counts = countByCategory(topics);
     expect(counts).toEqual([
-      { id: 'tf', label: 'TF', count: 1 },
-      { id: 'images', label: 'Images', count: 2 },
-      { id: 'clouds', label: 'Point clouds', count: 1 },
-      { id: 'other', label: 'Other', count: 2 },
+      { id: 'tf', label: '坐标变换', count: 1 },
+      { id: 'images', label: '图像', count: 2 },
+      { id: 'clouds', label: '点云', count: 1 },
+      { id: 'other', label: '其他', count: 2 },
     ]);
   });
 

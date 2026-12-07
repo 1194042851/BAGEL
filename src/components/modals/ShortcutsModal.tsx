@@ -14,7 +14,7 @@ export function ShortcutsModal() {
   const groups = useMemo(() => groupByGroup(SHORTCUTS), []);
   return (
     <ModalShell
-      title="Keyboard shortcuts"
+      title="键盘快捷键"
       subtitle="Faster than reaching for the mouse."
       onClose={() => setModal(null)}
       width="md"

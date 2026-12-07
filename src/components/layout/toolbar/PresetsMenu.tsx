@@ -32,13 +32,13 @@ export function PresetsMenu() {
           }
         }}
         className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs text-text-secondary hover:text-text-primary hover:bg-surface-hover border border-border hover:border-accent-blue/40 transition-colors"
-        title="Save and restore named layouts for other bags"
-        aria-label="Layout presets"
+        title="保存和恢复其他包的命名布局"
+        aria-label="布局预设"
         aria-expanded={open}
         aria-haspopup="dialog"
       >
         <PresetIcon />
-        <span className="hidden xl:inline">Presets</span>
+        <span className="hidden xl:inline">预设</span>
       </button>
       {open && (
         <>
@@ -50,7 +50,7 @@ export function PresetsMenu() {
           <div
             className="absolute right-0 top-full mt-2 z-40 w-72 rounded-lg border border-border bg-surface shadow-xl overflow-hidden"
             role="dialog"
-            aria-label="Layout presets"
+            aria-label="布局预设"
             onKeyDown={(event) => {
               if (event.key === 'Escape') {
                 event.stopPropagation();
@@ -59,9 +59,9 @@ export function PresetsMenu() {
             }}
           >
             <div className="px-3 py-2.5 border-b border-border">
-              <div className="text-xs font-medium text-text-primary">Layout presets</div>
+              <div className="text-xs font-medium text-text-primary">布局预设</div>
               <div className="text-[10px] text-text-muted mt-0.5">
-                Panels match the focused bag by message type.
+                面板按消息类型匹配重点包。
               </div>
             </div>
             <div className="max-h-56 overflow-y-auto py-1">
@@ -95,12 +95,12 @@ export function PresetsMenu() {
               )}
             </div>
             <form onSubmit={onSave} className="flex gap-1.5 p-2 border-t border-border">
-              <label className="sr-only" htmlFor="preset-name">Preset name</label>
+              <label className="sr-only" htmlFor="preset-name">预设名称</label>
               <input
                 id="preset-name"
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                placeholder="SLAM debug"
+                placeholder="SLAM调试"
                 maxLength={60}
                 className="min-w-0 flex-1 rounded-md border border-border bg-surface-raised px-2 py-1.5 text-xs text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-blue/60"
               />
@@ -109,7 +109,7 @@ export function PresetsMenu() {
                 disabled={!root || !name.trim()}
                 className="rounded-md border border-accent-blue/40 bg-accent-blue/10 px-2.5 py-1.5 text-xs text-accent-blue hover:bg-accent-blue/15 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                Save
+                保存
               </button>
             </form>
             <LayoutImport />
@@ -161,9 +161,9 @@ function LayoutImport() {
         className="w-full rounded-md border border-border px-2.5 py-1.5 text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         title={entry ? 'Replace the layout with one from Foxglove, Lichtblick or PlotJuggler' : 'Load a bag first'}
       >
-        Import Foxglove / PlotJuggler layout...
+        导入 Foxglove / PlotJuggler 布局...
       </button>
-      <input ref={inputRef} type="file" accept=".json,.xml" className="hidden" onChange={(e) => void onFile(e)} aria-label="Layout file to import" />
+      <input ref={inputRef} type="file" accept=".json,.xml" className="hidden" onChange={(e) => void onFile(e)} aria-label="要导入的布局文件" />
       {error && <p className="mt-2 text-accent-rose" role="alert">{error}</p>}
       {notes && (
         <div className="mt-2 text-text-muted" role="status">
