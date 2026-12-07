@@ -49,14 +49,14 @@ test('add a series from another topic, use it in an expression, then remove it',
   const row = page.locator('.topic-row', { hasText: '/fast' }).first();
   await expect(row).toBeVisible({ timeout: 60_000 });
   await row.hover();
-  await row.getByRole('button', { name: /Open time-series plot/ }).click();
+  await row.getByRole('button', { name: '打开时间序列曲线' }).click();
   await expect(page.getByRole('button', { name: 'data', exact: true })).toBeVisible({ timeout: 30_000 });
 
   await page.getByRole('button', { name: '+ 曲线' }).click();
-  await page.getByLabel('Topic', { exact: true }).fill('/slow');
-  await expect(page.getByLabel('Field', { exact: true })).toHaveValue('data', { timeout: 15_000 });
+  await page.getByLabel('话题', { exact: true }).fill('/slow');
+  await expect(page.getByLabel('字段', { exact: true })).toHaveValue('data', { timeout: 15_000 });
   // The default name is derived from the topic, so it cannot collide with the primary `data`.
-  await expect(page.getByLabel('Name in expressions')).toHaveValue('slow_data');
+  await expect(page.getByLabel('表达式名称')).toHaveValue('slow_data');
   await page.getByRole('button', { name: '添加', exact: true }).click();
 
   await expect(page.getByRole('button', { name: 'slow_data', exact: true })).toBeVisible();
@@ -93,9 +93,46 @@ test('Escape closes the picker without closing the panel', async ({ page }) => {
   const row = page.locator('.topic-row', { hasText: '/fast' }).first();
   await expect(row).toBeVisible({ timeout: 60_000 });
   await row.hover();
-  await row.getByRole('button', { name: /Open time-series plot/ }).click();
+  await row.getByRole('button', { name: '打开时间序列曲线' }).click();
   await page.getByRole('button', { name: '+ 曲线' }).click();
-  await page.getByLabel('Topic', { exact: true }).press('Escape');
-  await expect(page.getByLabel('Topic', { exact: true })).toHaveCount(0);
+  await page.getByLabel('话题', { exact: true }).press('Escape');
+  await expect(page.getByLabel('话题', { exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'data', exact: true })).toBeVisible();
+});
+
+test('sidebar field rows: expand, drag a field onto the plot, and use the + picker', async ({ page }) => {
+  const problems = watchForErrors(page);
+  await page.goto('/');
+  await page
+    .locator('[data-testid="file-input"]')
+    .setInputFiles({ name: 'rates.mcap', mimeType: 'application/octet-stream', buffer: await twoRateBag() });
+
+  const fastRow = page.locator('.topic-row', { hasText: '/fast' }).first();
+  await expect(fastRow).toBeVisible({ timeout: 60_000 });
+
+  // Open the plot from /fast first so there is a drop target.
+  await fastRow.hover();
+  await fastRow.getByRole('button', { name: '打开时间序列曲线' }).click();
+  await expect(page.getByRole('button', { name: 'data', exact: true })).toBeVisible({ timeout: 30_000 });
+  const target = page.locator('[data-testid="plot-drop-target"]');
+
+  // Expand /slow's fields.
+  const slowRow = page.locator('.topic-row', { hasText: '/slow' }).first();
+  await slowRow.hover();
+  await slowRow.getByRole('button', { name: '展开 /slow 字段' }).click();
+  const slowField = page.locator('#topic-list [aria-label="字段 data"]');
+  await expect(slowField).toBeVisible({ timeout: 15_000 });
+  await slowField.scrollIntoViewIfNeeded();
+
+  // Drag the field row onto the plot panel body.
+  await slowField.dragTo(target);
+  await expect(page.getByRole('button', { name: 'slow_data', exact: true })).toBeVisible({ timeout: 15_000 });
+
+  // The "+" picker on the same field adds a second copy (alias de-duplicated).
+  // Fields stay expanded after the drag, so no second expand click.
+  await slowField.getByRole('button', { name: '把 data 添加到曲线' }).click();
+  await page.getByRole('menuitem', { name: '/fast' }).click();
+  await expect(page.getByRole('button', { name: 'slow_data_2', exact: true })).toBeVisible({ timeout: 15_000 });
+
+  expect(problems).toEqual([]);
 });

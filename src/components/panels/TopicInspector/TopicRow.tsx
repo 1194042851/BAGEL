@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { getTopicColor, getTypeCategory } from '../../../utils/color';
 import { isOccupancyGridType } from '../../../utils/messages';
 import {
@@ -11,6 +12,8 @@ import { useBagStore, resolveBagEntry } from '../../../store/bagStore';
 import { usePinnedTopicsStore, MAX_PINNED_TOPICS } from '../../../store/pinnedTopicsStore';
 import { useUiStore } from '../../../store/uiStore';
 import { useSchemaResolution } from '../../../hooks/useSchemaResolution';
+import { TopicFieldsRow } from './TopicFieldsRow';
+import { encodeFieldDrag } from '../../../utils/fieldDrop';
 import type { TopicInfo } from '../../../types/bag';
 
 const BADGE_CLASSES: Record<string, string> = {
@@ -105,11 +108,18 @@ export function TopicRow({ topic, index, bagId }: TopicRowProps) {
 
   const defaultKind = suggestPanelKind(topic);
   const buttonKinds = panelOptionsFor(topic);
+  const [fieldsOpen, setFieldsOpen] = useState(false);
 
   const hasFrequency = topic.frequency !== undefined && topic.frequency > 0;
 
   return (
+    <>
     <div
+      draggable
+      onDragStart={(e) => {
+        if (schemaMissing) return;
+        encodeFieldDrag(e.dataTransfer, { bagId: resolvedBagId, topic: topic.name });
+      }}
       className="topic-row relative flex items-center gap-3 opacity-0 animate-fade-in group cursor-pointer"
       style={{ animationDelay: `${Math.min(index * 0.04, 0.6)}s` }}
       id={`topic-row-${topic.name.replace(/\//g, '-')}`}
@@ -208,6 +218,24 @@ export function TopicRow({ topic, index, bagId }: TopicRowProps) {
         className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-0.5 opacity-0 pointer-coarse:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity z-10"
         onClick={(e) => e.stopPropagation()}
       >
+        {!schemaMissing && (
+          <button
+            onClick={() => setFieldsOpen((v) => !v)}
+            aria-expanded={fieldsOpen}
+            aria-label={fieldsOpen ? `收起 ${topic.name} 字段` : `展开 ${topic.name} 字段`}
+            title={fieldsOpen ? '收起字段' : '展开字段'}
+            className="w-6 h-6 rounded-md flex items-center justify-center border border-border text-text-muted hover:text-text-primary hover:border-border-hover transition-colors"
+          >
+            <svg
+              className={`w-3 h-3 transition-transform ${fieldsOpen ? 'rotate-90' : ''}`}
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" />
+            </svg>
+          </button>
+        )}
         {resolvedBagId && (
           <button
             onClick={() => togglePin(resolvedBagId, topic.name)}
@@ -257,6 +285,10 @@ export function TopicRow({ topic, index, bagId }: TopicRowProps) {
         )}
       </div>
     </div>
+    {fieldsOpen && !schemaMissing && (
+      <TopicFieldsRow topic={topic.name} bagId={resolvedBagId} />
+    )}
+    </>
   );
 }
 

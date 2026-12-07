@@ -27,6 +27,7 @@ import { XYChart, type XYSeries } from './XYChart';
 import { usePlayheadStore } from '../../../store/playheadStore';
 import { registerCapture } from '../../../utils/captureRegistry';
 import { alignColumns, extraKey, holdForward, newSeriesId, readField, type TimedColumn } from '../../../utils/alignSeries';
+import { addFieldToPlot, isFieldDrag, isTimestampField, readFieldDrag, type FieldDropPayload } from '../../../utils/fieldDrop';
 import {
   ExtraSeriesLoader,
   ExtraSeriesPicker,
@@ -289,6 +290,25 @@ export function TimeSeriesPlot({ panelId, topicName, type, bagId }: TimeSeriesPl
     updateSettings(panelId, { extraSeries: extraSeries.filter((d) => d.id !== id) });
   };
   const [extraPickerVisible, setExtraPickerVisible] = useState(false);
+  const [dropActive, setDropActive] = useState(false);
+  // Fields a drop contributes. A field payload is one field; a topic-row drag
+  // (no `field`) adds every numeric field of the topic the plot already shows.
+  const dropFields = (payload: FieldDropPayload): string[] => {
+    if (payload.field) return [payload.field];
+    if (payload.topic === topicName && primary) {
+      return primary.fieldNames.filter((f) => !isTimestampField(f));
+    }
+    return [];
+  };
+  const onDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setDropActive(false);
+    const payload = readFieldDrag(e.dataTransfer);
+    if (!payload) return;
+    for (const f of dropFields(payload)) {
+      addFieldToPlot(panelId, payload, f);
+    }
+  };
   const extraByAlias = useMemo(() => new Map(liveExtras.map((d) => [d.alias, d])), [liveExtras]);
 
   // Names an expression or a new extra series may not reuse.
@@ -705,6 +725,20 @@ export function TimeSeriesPlot({ panelId, topicName, type, bagId }: TimeSeriesPl
   }, [playheadNs, series]);
 
   return (
+    <div
+      onDragOver={(e) => {
+        if (!isFieldDrag(e.dataTransfer)) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'copy';
+        if (!dropActive) setDropActive(true);
+      }}
+      onDragLeave={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropActive(false);
+      }}
+      onDrop={onDrop}
+      data-testid="plot-drop-target"
+      className={`flex-1 flex flex-col min-h-0 min-w-0 ${dropActive ? 'ring-2 ring-accent-blue/70 ring-inset rounded-xl' : ''}`}
+    >
     <PanelShell
       panelId={panelId}
       kind="plot"
@@ -1066,5 +1100,6 @@ export function TimeSeriesPlot({ panelId, topicName, type, bagId }: TimeSeriesPl
         </div>
       )}
     </PanelShell>
+    </div>
   );
 }
